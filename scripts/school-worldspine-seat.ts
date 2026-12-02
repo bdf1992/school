@@ -5,12 +5,16 @@
  * the seats print is kept as evidence.
  *
  *   npm run school:worldspine-seat -- --pg <ws_pg.exe> --playground <Worldspine/engine/playground> --out <run.jsonl>
- *                                     [--plant double-delivery]
+ *                                     [--plant double-delivery] [--scenario boundary|delayed]
  *
  * The scenario is the DS1 boundary set on a fresh copy of the shared room: a normal act, an identical retry, a
  * conflicting retry, an observer's refused act, a move the room admits but the walker cannot make, and both seats'
  * views after. `--plant double-delivery` mints a fresh act id on retry instead of resending the kept one; a correct
  * acceptance check must reject that run.
+ *
+ * `--scenario delayed` runs the DS3 cases instead: the designer keeps a basis, something (or nothing) is sealed
+ * meanwhile, and the designer acts from that basis. Its seats join with `--step-states`, so it needs a `ws_pg` that
+ * has that flag; the boundary scenario joins as before.
  */
 import { spawn, type ChildProcessWithoutNullStreams } from "node:child_process";
 import { randomUUID } from "node:crypto";
@@ -140,7 +144,7 @@ export class SeatRoom {
 	private pings = 0;
 	port = 0;
 
-	constructor(private readonly pg: string, experiment: string) {
+	constructor(private readonly pg: string, experiment: string, private readonly options: { stepStates?: boolean } = {}) {
 		this.host = new NativeProcess([pg, "host", "--experiment", experiment, "--port", "0", "--limit", "60", "--turns", "manual"]);
 	}
 
@@ -150,7 +154,9 @@ export class SeatRoom {
 		if (!listening) return false;
 		this.port = Number(listening.port);
 		for (const seat of seatNames) {
-			this.seats.set(seat, new NativeProcess([this.pg, "join", "--port", String(this.port), "--seat", seat, "--principal", `${seat}@local`, "--limit", "60"]));
+			const argv = [this.pg, "join", "--port", String(this.port), "--seat", seat, "--principal", `${seat}@local`, "--limit", "60"];
+			if (this.options.stepStates) argv.push("--step-states");
+			this.seats.set(seat, new NativeProcess(argv));
 		}
 		const welcomed = await Promise.all([...this.seats.values()].map((s) => s.wait(() => s.messages("welcome").length > 0)));
 		return welcomed.every(Boolean);
@@ -198,10 +204,21 @@ export class SeatRoom {
 		return this.settle();
 	}
 
-	/** The seat proposes one act; resolves once the host has answered it (or the wait ran out) and the seats are settled. */
-	async act(seat: string, operation: string, params: Record<string, unknown>, actId: string, answerWaitMs = WAIT_MS): Promise<boolean> {
+	/**
+	 * The seat proposes one act; resolves once the host has answered it (or the wait ran out) and the seats are settled.
+	 * `from` names a retained basis to act from; with `versioned` the proposal also names the version of that basis, so
+	 * the host refuses it only for a row changed since.
+	 */
+	async act(
+		seat: string,
+		operation: string,
+		params: Record<string, unknown>,
+		actId: string,
+		answerWaitMs = WAIT_MS,
+		from: { basis?: string; versioned?: boolean } = {},
+	): Promise<boolean> {
 		const before = this.answers().length;
-		this.seat(seat).cmd({ cmd: "act", operation, params, act_id: actId });
+		this.seat(seat).cmd({ cmd: "act", operation, params, act_id: actId, ...from });
 		const answered = await this.host.wait(() => this.answers().length > before, answerWaitMs);
 		return (await this.settle()) && answered;
 	}
@@ -225,6 +242,17 @@ export class SeatRoom {
 		const last = client.events("observation").at(-1);
 		if (!last) throw new Error(`seat ${seat} printed no observation`);
 		return last;
+	}
+
+	/** The seat observes and keeps what it saw, returning the token a later act names to be made from it. */
+	async retainBasis(seat: string): Promise<string> {
+		const client = this.seat(seat);
+		const count = client.events("observation").length;
+		client.cmd({ cmd: "observe", retain_basis: true });
+		await client.wait(() => client.events("observation").length > count);
+		const basis = client.events("observation")[count]?.basis;
+		if (typeof basis !== "string") throw new Error(`seat ${seat} retained no basis`);
+		return basis;
 	}
 
 	async close() {
@@ -313,10 +341,45 @@ export async function runBoundaryCases(room: SeatRoom, ids: ProposalIds): Promis
 	return steps;
 }
 
-function evidence(room: SeatRoom, steps: Step[]): string {
+type Proposal = [operation: string, params: Record<string, unknown>];
+const mark = (target: string): Proposal => ["pg.move-mark", { property: "request", target }]; // a row `pg.set` does not change
+
+export type DelayedCase = { name: string; meanwhile: Proposal | null; versioned: boolean; expected: string };
+
+/** DS3: what the host answers an act made from a kept basis, by what was sealed since and whether a version is named. */
+export const DELAYED_CASES: DelayedCase[] = [
+	{ name: "nothing-versioned", meanwhile: null, versioned: true, expected: "ADMITTED" },
+	{ name: "disjoint-versioned", meanwhile: mark("5,4"), versioned: true, expected: "ADMITTED" },
+	{ name: "same-property-versioned", meanwhile: ["pg.set", SET(9)], versioned: true, expected: "ROWS_CHANGED" },
+	{ name: "disjoint-unversioned", meanwhile: mark("5,4"), versioned: false, expected: "FRONTIER_STALE" },
+];
+
+/** One DS3 case in its own unopened room (seats joined with step states), so no case sees what another sealed. */
+export async function runDelayedCase(room: SeatRoom, ids: ProposalIds, c: DelayedCase): Promise<Step> {
+	if (!((await room.open(["designer", "builder", "observer"])) && (await room.subscribe()))) {
+		return { step: c.name, ok: false, code: "ROOM_NOT_UP" };
+	}
+	// One sealed turn first: at step 0 the host does not check a version's state, which would hide a wrong one.
+	await room.act("builder", ...mark("4,4"), ids.first("warm"));
+	await room.turn();
+	const basis = await room.retainBasis("designer");
+	if (c.meanwhile) {
+		await room.act("builder", ...c.meanwhile, ids.first("meanwhile"));
+		await room.turn();
+	}
+	const designer = room.seat("designer");
+	const before = designer.messages("receipt").length;
+	await room.act("designer", "pg.set", SET(3), ids.first("mine"), WAIT_MS, { basis, versioned: c.versioned });
+	await room.turn();
+	await designer.wait(() => designer.messages("receipt").length > before);
+	const receipt = designer.messages("receipt")[before]?.receipt as { reason?: { code?: string } } | undefined;
+	const code = receipt?.reason?.code ?? "NO_RECEIPT";
+	return { step: c.name, ok: code === c.expected, code, expected: c.expected };
+}
+
+function evidence(room: SeatRoom, tag: Record<string, unknown>): string[] {
 	const processes: [string, NativeProcess][] = [["host", room.host], ...room.seats];
-	const records = processes.map(([who, p]) => ({ who, argv: p.argv.slice(1), exit: p.exitCode, stderr: p.errors, lines: p.lines }));
-	return [...records, { steps }].map((r) => JSON.stringify(r)).join("\n") + "\n";
+	return processes.map(([who, p]) => JSON.stringify({ ...tag, who, argv: p.argv.slice(1), exit: p.exitCode, stderr: p.errors, lines: p.lines }));
 }
 
 function option(argv: string[], name: string): string | undefined {
@@ -329,22 +392,32 @@ export async function main(argv: string[]): Promise<number> {
 	const playground = option(argv, "--playground");
 	const out = option(argv, "--out");
 	const plant = option(argv, "--plant") ?? "";
-	if (!pg || !playground || !out || (plant !== "" && plant !== "double-delivery")) {
-		console.error("usage: school-worldspine-seat --pg <ws_pg> --playground <dir> --out <run.jsonl> [--plant double-delivery]");
+	const scenario = option(argv, "--scenario") ?? "boundary";
+	if (!pg || !playground || !out || (plant !== "" && plant !== "double-delivery") || (scenario !== "boundary" && scenario !== "delayed")) {
+		console.error("usage: school-worldspine-seat --pg <ws_pg> --playground <dir> --out <run.jsonl> [--plant double-delivery] [--scenario boundary|delayed]");
 		return 2;
 	}
-	const work = mkdtempSync(join(tmpdir(), "school-seat-"));
-	const room = new SeatRoom(pg, roomCopy(playground, work, 200_000));
-	let steps: Step[] = [];
+	const steps: Step[] = [];
+	const records: string[] = [];
+	const inRoom = async (stepStates: boolean, tag: Record<string, unknown>, run: (room: SeatRoom) => Promise<Step[]>) => {
+		const work = mkdtempSync(join(tmpdir(), "school-seat-"));
+		const room = new SeatRoom(pg, roomCopy(playground, work, 200_000), { stepStates });
+		try {
+			steps.push(...(await run(room)));
+		} finally {
+			await room.close();
+			records.push(...evidence(room, tag));
+			rmSync(work, { recursive: true, force: true });
+		}
+	};
 	try {
-		steps = await runBoundaryCases(room, new ProposalIds(plant));
+		if (scenario === "boundary") await inRoom(false, {}, (room) => runBoundaryCases(room, new ProposalIds(plant)));
+		else for (const c of DELAYED_CASES) await inRoom(true, { case: c.name }, async (room) => [await runDelayedCase(room, new ProposalIds(plant), c)]);
 	} finally {
-		await room.close();
-		writeFileSync(out, evidence(room, steps));
-		rmSync(work, { recursive: true, force: true });
+		writeFileSync(out, [...records, JSON.stringify({ steps })].join("\n") + "\n");
 	}
-	for (const s of steps) console.log(s.step, "->", s.ok);
-	return steps.every((s) => s.ok) ? 0 : 1;
+	for (const s of steps) console.log(s.step, "->", s.ok, s.code ?? "");
+	return steps.length > 0 && steps.every((s) => s.ok) ? 0 : 1;
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {

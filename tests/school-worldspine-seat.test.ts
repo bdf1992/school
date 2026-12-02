@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 
-import { ProposalIds, roomCopy, runBoundaryCases, SeatRoom, type Step } from "../scripts/school-worldspine-seat.ts";
+import { DELAYED_CASES, ProposalIds, roomCopy, runBoundaryCases, runDelayedCase, SeatRoom, type Step } from "../scripts/school-worldspine-seat.ts";
 
 function counter() {
 	let n = 0;
@@ -72,4 +72,24 @@ test("through join, the double-delivery plant becomes a second effect", { skip: 
 	const steps = await boundary("double-delivery");
 	const normal = only(steps.get("normal"));
 	assert.notEqual(only(steps.get("identical-retry")).digest, normal.digest);
+});
+
+test("through join, an act from a kept basis that names its version is refused only for a changed row", { skip: !native && "ws_pg not configured" }, async () => {
+	const answered: [string, unknown][] = [];
+	for (const c of DELAYED_CASES) {
+		const work = mkdtempSync(join(tmpdir(), "school-seat-test-"));
+		const room = new SeatRoom(pg, roomCopy(playground, work, 200_000), { stepStates: true });
+		try {
+			answered.push([c.name, (await runDelayedCase(room, new ProposalIds(), c)).code]);
+		} finally {
+			await room.close();
+			rmSync(work, { recursive: true, force: true });
+		}
+	}
+	assert.deepEqual(answered, [
+		["nothing-versioned", "ADMITTED"],
+		["disjoint-versioned", "ADMITTED"],
+		["same-property-versioned", "ROWS_CHANGED"],
+		["disjoint-unversioned", "FRONTIER_STALE"],
+	]);
 });
