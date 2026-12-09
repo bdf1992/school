@@ -61,10 +61,10 @@ function loadCore(hooks: boolean): MakeWorld {
 		if (at < 0 || src.indexOf(anchor, at + 1) >= 0) throw new Error(`hook anchor not unique: ${anchor.slice(0, 40)}`);
 		src = src.slice(0, at + anchor.length) + insert + src.slice(at + anchor.length);
 	}
-	const module = { exports: {} as { makeWorld?: MakeWorld } };
-	new Function("module", src)(module);
-	if (typeof module.exports.makeWorld !== "function") throw new Error("archived core did not export makeWorld");
-	return module.exports.makeWorld;
+	const host = { exports: {} as { makeWorld?: MakeWorld } };
+	new Function("module", src)(host);
+	if (typeof host.exports.makeWorld !== "function") throw new Error("archived core did not export makeWorld");
+	return host.exports.makeWorld;
 }
 
 let hooked: MakeWorld | null = null;
