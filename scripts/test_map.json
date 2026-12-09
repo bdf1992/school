@@ -37,5 +37,14 @@
     "tests/chat-kind.test.ts",
     "tests/settings-pure.test.ts",
     "tests/settings.test.ts"
+  ],
+  "src/core/lattice-residents/episode.ts": [
+    "tests/lattice-world.test.ts"
+  ],
+  "scripts/school-lattice.ts": [
+    "tests/lattice-world.test.ts"
+  ],
+  "examples/lattice/*": [
+    "tests/lattice-world.test.ts"
   ]
 }

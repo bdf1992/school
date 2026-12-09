@@ -1,0 +1,11 @@
+{
+  "about": "fano-core.js is the simulation core of Lattice Emission Space, copied byte for byte from the <script type=\"text/plain\" id=\"core\"> block (the text between that opening tag and the next </script>) of the archived page. Nothing here edits it; src/core/lattice-residents/world.ts adds the experiment's hooks at load time and proves them inert when off.",
+  "block_sha256": "a8fbb14d656b64087a1e9ae3426960f6b48450819e70c0685b13525a14672d4c",
+  "block_bytes": 12720,
+  "source": {
+    "repository": "bdf1992/aum-foundation",
+    "commit": "ba23d674d46ca1dd84ed5b61db4cdd5a57b3eea7",
+    "path": "sources/originals/Lattice Emission Space.html.txt",
+    "sha256": "26bffbf5a94625e62798e5f4afa8429ed263f2362e4fa132e73fcdaf9d6abea3"
+  }
+}
