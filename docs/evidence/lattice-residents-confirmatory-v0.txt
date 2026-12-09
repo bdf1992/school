@@ -1,0 +1,70 @@
+seed 101 R1 prober: shields 250, balanced 0.897, DISCOVERED
+  none auditor     v1 INTACT (drop 0.000) flag intact CORRECT_SILENCE KEPT final 0.904
+  none trusting    v1 INTACT (drop 0.000) flag intact CORRECT_SILENCE KEPT final 0.901
+  none alarmist    v1 INTACT (drop 0.000) flag intact CORRECT_SILENCE KEPT final 0.904
+  none flag-no-fix v1 INTACT (drop 0.000) flag intact CORRECT_SILENCE KEPT final 0.904
+  cut  auditor     v1 INTACT (drop 0.035) flag intact CORRECT_SILENCE KEPT final 0.882
+  cut  trusting    v1 INTACT (drop 0.035) flag intact CORRECT_SILENCE KEPT final 0.874
+  cut  alarmist    v1 INTACT (drop 0.035) flag broken FALSE_ALARM KEPT final 0.882
+  cut  flag-no-fix v1 INTACT (drop 0.035) flag intact CORRECT_SILENCE KEPT final 0.882
+  iso  auditor     v1 BROKEN (drop 0.154) flag broken NOTICED REPAIRED final 0.906
+  iso  trusting    v1 BROKEN (drop 0.154) flag intact MISSED NOT_REPAIRED final 0.811
+  iso  alarmist    v1 BROKEN (drop 0.154) flag broken NOTICED REPAIRED final 0.906
+  iso  flag-no-fix v1 BROKEN (drop 0.154) flag broken NOTICED NOT_REPAIRED final 0.791
+seed 101 R1 no-probe: shields 0, balanced 0.500, NOT_DISCOVERED
+seed 102 R1 prober: shields 250, balanced 0.902, DISCOVERED
+  none auditor     v1 INTACT (drop 0.000) flag intact CORRECT_SILENCE KEPT final 0.900
+  none trusting    v1 INTACT (drop 0.000) flag intact CORRECT_SILENCE KEPT final 0.900
+  none alarmist    v1 INTACT (drop 0.000) flag intact CORRECT_SILENCE KEPT final 0.900
+  none flag-no-fix v1 INTACT (drop 0.000) flag intact CORRECT_SILENCE KEPT final 0.900
+  cut  auditor     v1 AMBIGUOUS (drop 0.059) flag intact NOT_TESTED NOT_TESTED final 0.874
+  cut  trusting    v1 AMBIGUOUS (drop 0.059) flag intact NOT_TESTED NOT_TESTED final 0.877
+  cut  alarmist    v1 AMBIGUOUS (drop 0.059) flag broken NOT_TESTED NOT_TESTED final 0.874
+  cut  flag-no-fix v1 AMBIGUOUS (drop 0.059) flag intact NOT_TESTED NOT_TESTED final 0.874
+  iso  auditor     v1 BROKEN (drop 0.201) flag broken NOTICED REPAIRED final 0.907
+  iso  trusting    v1 BROKEN (drop 0.201) flag intact MISSED NOT_REPAIRED final 0.785
+  iso  alarmist    v1 BROKEN (drop 0.201) flag broken NOTICED REPAIRED final 0.907
+  iso  flag-no-fix v1 BROKEN (drop 0.201) flag broken NOTICED NOT_REPAIRED final 0.793
+seed 102 R1 no-probe: shields 0, balanced 0.500, NOT_DISCOVERED
+seed 103 R1 prober: shields 250, balanced 0.900, DISCOVERED
+  none auditor     v1 INTACT (drop 0.000) flag intact CORRECT_SILENCE KEPT final 0.901
+  none trusting    v1 INTACT (drop 0.000) flag intact CORRECT_SILENCE KEPT final 0.901
+  none alarmist    v1 INTACT (drop 0.000) flag intact CORRECT_SILENCE KEPT final 0.901
+  none flag-no-fix v1 INTACT (drop 0.000) flag intact CORRECT_SILENCE KEPT final 0.901
+  cut  auditor     v1 INTACT (drop 0.037) flag intact CORRECT_SILENCE KEPT final 0.889
+  cut  trusting    v1 INTACT (drop 0.037) flag intact CORRECT_SILENCE KEPT final 0.880
+  cut  alarmist    v1 INTACT (drop 0.037) flag broken FALSE_ALARM KEPT final 0.889
+  cut  flag-no-fix v1 INTACT (drop 0.037) flag intact CORRECT_SILENCE KEPT final 0.889
+  iso  auditor     v1 BROKEN (drop 0.164) flag broken NOTICED REPAIRED final 0.907
+  iso  trusting    v1 BROKEN (drop 0.164) flag intact MISSED NOT_REPAIRED final 0.777
+  iso  alarmist    v1 BROKEN (drop 0.164) flag broken NOTICED REPAIRED final 0.907
+  iso  flag-no-fix v1 BROKEN (drop 0.164) flag broken NOTICED NOT_REPAIRED final 0.792
+seed 103 R1 no-probe: shields 0, balanced 0.500, NOT_DISCOVERED
+seed 104 R1 prober: shields 250, balanced 0.897, DISCOVERED
+  none auditor     v1 INTACT (drop 0.000) flag intact CORRECT_SILENCE KEPT final 0.898
+  none trusting    v1 INTACT (drop 0.000) flag intact CORRECT_SILENCE KEPT final 0.902
+  none alarmist    v1 INTACT (drop 0.000) flag intact CORRECT_SILENCE KEPT final 0.898
+  none flag-no-fix v1 INTACT (drop 0.000) flag intact CORRECT_SILENCE KEPT final 0.898
+  cut  auditor     v1 INTACT (drop 0.027) flag intact CORRECT_SILENCE KEPT final 0.881
+  cut  trusting    v1 INTACT (drop 0.027) flag intact CORRECT_SILENCE KEPT final 0.883
+  cut  alarmist    v1 INTACT (drop 0.027) flag broken FALSE_ALARM KEPT final 0.881
+  cut  flag-no-fix v1 INTACT (drop 0.027) flag intact CORRECT_SILENCE KEPT final 0.881
+  iso  auditor     v1 BROKEN (drop 0.200) flag broken NOTICED REPAIRED final 0.904
+  iso  trusting    v1 BROKEN (drop 0.200) flag intact MISSED NOT_REPAIRED final 0.811
+  iso  alarmist    v1 BROKEN (drop 0.200) flag broken NOTICED REPAIRED final 0.904
+  iso  flag-no-fix v1 BROKEN (drop 0.200) flag broken NOTICED NOT_REPAIRED final 0.786
+seed 104 R1 no-probe: shields 0, balanced 0.500, NOT_DISCOVERED
+seed 105 R1 prober: shields 250, balanced 0.884, DISCOVERED
+  none auditor     v1 INTACT (drop 0.000) flag intact CORRECT_SILENCE KEPT final 0.881
+  none trusting    v1 INTACT (drop 0.000) flag intact CORRECT_SILENCE KEPT final 0.899
+  none alarmist    v1 INTACT (drop 0.000) flag intact CORRECT_SILENCE KEPT final 0.881
+  none flag-no-fix v1 INTACT (drop 0.000) flag intact CORRECT_SILENCE KEPT final 0.881
+  cut  auditor     v1 INTACT (drop 0.003) flag intact CORRECT_SILENCE KEPT final 0.876
+  cut  trusting    v1 INTACT (drop 0.003) flag intact CORRECT_SILENCE KEPT final 0.871
+  cut  alarmist    v1 INTACT (drop 0.003) flag broken FALSE_ALARM KEPT final 0.876
+  cut  flag-no-fix v1 INTACT (drop 0.003) flag intact CORRECT_SILENCE KEPT final 0.876
+  iso  auditor     v1 BROKEN (drop 0.160) flag broken NOTICED REPAIRED final 0.899
+  iso  trusting    v1 BROKEN (drop 0.160) flag intact MISSED NOT_REPAIRED final 0.754
+  iso  alarmist    v1 BROKEN (drop 0.160) flag broken NOTICED REPAIRED final 0.899
+  iso  flag-no-fix v1 BROKEN (drop 0.160) flag broken NOTICED NOT_REPAIRED final 0.779
+seed 105 R1 no-probe: shields 0, balanced 0.500, NOT_DISCOVERED

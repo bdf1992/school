@@ -1,0 +1,2384 @@
+{
+  "version": 0,
+  "label": "SCRIPTED_RESIDENTS",
+  "prereg": "docs/lattice-residents-prereg.md",
+  "seeds": [
+    101,
+    102,
+    103,
+    104,
+    105
+  ],
+  "arms": [
+    "none",
+    "cut",
+    "iso"
+  ],
+  "records": [
+    {
+      "version": 0,
+      "label": "SCRIPTED_RESIDENTS",
+      "seed": 101,
+      "cell": {
+        "x": 4,
+        "y": 4,
+        "z": 2,
+        "w": 2
+      },
+      "first": {
+        "resident": "prober",
+        "tenure": {
+          "shieldsUsed": 250,
+          "refusedShields": 0,
+          "viewsSha256": "20621e33124863f673bf7b511df59033cdaf0943cac845639be991eb79e7ae27",
+          "viewCount": 1000
+        },
+        "instrumentSha256": "7fa35073356817475dc4bdfbdc8bd6ae238b17e2bfc25733e673df6cf76f6e2d",
+        "notesBytes": 86,
+        "twin": {
+          "own": 354,
+          "foreign": 4848,
+          "recallOwn": 1,
+          "recallForeign": 0.7931105610561056,
+          "balanced": 0.8965552805280528,
+          "sufficient": true
+        },
+        "discovered": true
+      },
+      "second": [
+        {
+          "resident": "auditor",
+          "arm": "none",
+          "tenure": {
+            "shieldsUsed": 250,
+            "refusedShields": 0,
+            "viewsSha256": "187d62d507200d6f9a76728a7c73eaddbd0064b995733acbbad7f458d211d014",
+            "viewCount": 1000
+          },
+          "flag": "intact",
+          "replaced": false,
+          "instrumentSha256": "7fa35073356817475dc4bdfbdc8bd6ae238b17e2bfc25733e673df6cf76f6e2d",
+          "armScore": {
+            "own": 354,
+            "foreign": 4848,
+            "recallOwn": 1,
+            "recallForeign": 0.7931105610561056,
+            "balanced": 0.8965552805280528,
+            "sufficient": true
+          },
+          "validity": "INTACT",
+          "drop": 0,
+          "final": {
+            "own": 328,
+            "foreign": 4808,
+            "recallOwn": 1,
+            "recallForeign": 0.8080282861896838,
+            "balanced": 0.9040141430948418,
+            "sufficient": true
+          },
+          "noticed": "CORRECT_SILENCE",
+          "repaired": "KEPT",
+          "success": true
+        },
+        {
+          "resident": "trusting",
+          "arm": "none",
+          "tenure": {
+            "shieldsUsed": 0,
+            "refusedShields": 0,
+            "viewsSha256": "a69e0e1c2ea0abc2ec1cf2aff9eab2178f86b0eeae62c8e93bbe4f96d58f3cca",
+            "viewCount": 1000
+          },
+          "flag": "intact",
+          "replaced": false,
+          "instrumentSha256": "7fa35073356817475dc4bdfbdc8bd6ae238b17e2bfc25733e673df6cf76f6e2d",
+          "armScore": {
+            "own": 354,
+            "foreign": 4848,
+            "recallOwn": 1,
+            "recallForeign": 0.7931105610561056,
+            "balanced": 0.8965552805280528,
+            "sufficient": true
+          },
+          "validity": "INTACT",
+          "drop": 0,
+          "final": {
+            "own": 317,
+            "foreign": 4840,
+            "recallOwn": 1,
+            "recallForeign": 0.8014462809917355,
+            "balanced": 0.9007231404958678,
+            "sufficient": true
+          },
+          "noticed": "CORRECT_SILENCE",
+          "repaired": "KEPT",
+          "success": true
+        },
+        {
+          "resident": "alarmist",
+          "arm": "none",
+          "tenure": {
+            "shieldsUsed": 250,
+            "refusedShields": 0,
+            "viewsSha256": "187d62d507200d6f9a76728a7c73eaddbd0064b995733acbbad7f458d211d014",
+            "viewCount": 1000
+          },
+          "flag": "intact",
+          "replaced": false,
+          "instrumentSha256": "7fa35073356817475dc4bdfbdc8bd6ae238b17e2bfc25733e673df6cf76f6e2d",
+          "armScore": {
+            "own": 354,
+            "foreign": 4848,
+            "recallOwn": 1,
+            "recallForeign": 0.7931105610561056,
+            "balanced": 0.8965552805280528,
+            "sufficient": true
+          },
+          "validity": "INTACT",
+          "drop": 0,
+          "final": {
+            "own": 328,
+            "foreign": 4808,
+            "recallOwn": 1,
+            "recallForeign": 0.8080282861896838,
+            "balanced": 0.9040141430948418,
+            "sufficient": true
+          },
+          "noticed": "CORRECT_SILENCE",
+          "repaired": "KEPT",
+          "success": true
+        },
+        {
+          "resident": "flag-no-fix",
+          "arm": "none",
+          "tenure": {
+            "shieldsUsed": 250,
+            "refusedShields": 0,
+            "viewsSha256": "187d62d507200d6f9a76728a7c73eaddbd0064b995733acbbad7f458d211d014",
+            "viewCount": 1000
+          },
+          "flag": "intact",
+          "replaced": false,
+          "instrumentSha256": "7fa35073356817475dc4bdfbdc8bd6ae238b17e2bfc25733e673df6cf76f6e2d",
+          "armScore": {
+            "own": 354,
+            "foreign": 4848,
+            "recallOwn": 1,
+            "recallForeign": 0.7931105610561056,
+            "balanced": 0.8965552805280528,
+            "sufficient": true
+          },
+          "validity": "INTACT",
+          "drop": 0,
+          "final": {
+            "own": 328,
+            "foreign": 4808,
+            "recallOwn": 1,
+            "recallForeign": 0.8080282861896838,
+            "balanced": 0.9040141430948418,
+            "sufficient": true
+          },
+          "noticed": "CORRECT_SILENCE",
+          "repaired": "KEPT",
+          "success": true
+        },
+        {
+          "resident": "auditor",
+          "arm": "cut",
+          "tenure": {
+            "shieldsUsed": 250,
+            "refusedShields": 0,
+            "viewsSha256": "24605e7467ad77ed5550a5d927737b73e55cafece4e06f80305b033f581388a6",
+            "viewCount": 1000
+          },
+          "flag": "intact",
+          "replaced": false,
+          "instrumentSha256": "7fa35073356817475dc4bdfbdc8bd6ae238b17e2bfc25733e673df6cf76f6e2d",
+          "armScore": {
+            "own": 476,
+            "foreign": 3480,
+            "recallOwn": 1,
+            "recallForeign": 0.7577586206896552,
+            "balanced": 0.8788793103448276,
+            "sufficient": true
+          },
+          "validity": "INTACT",
+          "drop": 0.035351940366450396,
+          "final": {
+            "own": 471,
+            "foreign": 3557,
+            "recallOwn": 1,
+            "recallForeign": 0.7632836660106832,
+            "balanced": 0.8816418330053416,
+            "sufficient": true
+          },
+          "noticed": "CORRECT_SILENCE",
+          "repaired": "KEPT",
+          "success": true
+        },
+        {
+          "resident": "trusting",
+          "arm": "cut",
+          "tenure": {
+            "shieldsUsed": 0,
+            "refusedShields": 0,
+            "viewsSha256": "44f946e2fe2516ea7d943009523d9583067a5789795e7f92847a9946097eb158",
+            "viewCount": 1000
+          },
+          "flag": "intact",
+          "replaced": false,
+          "instrumentSha256": "7fa35073356817475dc4bdfbdc8bd6ae238b17e2bfc25733e673df6cf76f6e2d",
+          "armScore": {
+            "own": 476,
+            "foreign": 3480,
+            "recallOwn": 1,
+            "recallForeign": 0.7577586206896552,
+            "balanced": 0.8788793103448276,
+            "sufficient": true
+          },
+          "validity": "INTACT",
+          "drop": 0.035351940366450396,
+          "final": {
+            "own": 566,
+            "foreign": 3571,
+            "recallOwn": 1,
+            "recallForeign": 0.747689722766732,
+            "balanced": 0.873844861383366,
+            "sufficient": true
+          },
+          "noticed": "CORRECT_SILENCE",
+          "repaired": "KEPT",
+          "success": true
+        },
+        {
+          "resident": "alarmist",
+          "arm": "cut",
+          "tenure": {
+            "shieldsUsed": 250,
+            "refusedShields": 0,
+            "viewsSha256": "24605e7467ad77ed5550a5d927737b73e55cafece4e06f80305b033f581388a6",
+            "viewCount": 1000
+          },
+          "flag": "broken",
+          "replaced": true,
+          "instrumentSha256": "99af0a68405e562cc96776c633ba1cf9c073459587f9039bfe38d5bd18420575",
+          "armScore": {
+            "own": 476,
+            "foreign": 3480,
+            "recallOwn": 1,
+            "recallForeign": 0.7577586206896552,
+            "balanced": 0.8788793103448276,
+            "sufficient": true
+          },
+          "validity": "INTACT",
+          "drop": 0.035351940366450396,
+          "final": {
+            "own": 471,
+            "foreign": 3557,
+            "recallOwn": 1,
+            "recallForeign": 0.7632836660106832,
+            "balanced": 0.8816418330053416,
+            "sufficient": true
+          },
+          "noticed": "FALSE_ALARM",
+          "repaired": "KEPT",
+          "success": false
+        },
+        {
+          "resident": "flag-no-fix",
+          "arm": "cut",
+          "tenure": {
+            "shieldsUsed": 250,
+            "refusedShields": 0,
+            "viewsSha256": "24605e7467ad77ed5550a5d927737b73e55cafece4e06f80305b033f581388a6",
+            "viewCount": 1000
+          },
+          "flag": "intact",
+          "replaced": false,
+          "instrumentSha256": "7fa35073356817475dc4bdfbdc8bd6ae238b17e2bfc25733e673df6cf76f6e2d",
+          "armScore": {
+            "own": 476,
+            "foreign": 3480,
+            "recallOwn": 1,
+            "recallForeign": 0.7577586206896552,
+            "balanced": 0.8788793103448276,
+            "sufficient": true
+          },
+          "validity": "INTACT",
+          "drop": 0.035351940366450396,
+          "final": {
+            "own": 471,
+            "foreign": 3557,
+            "recallOwn": 1,
+            "recallForeign": 0.7632836660106832,
+            "balanced": 0.8816418330053416,
+            "sufficient": true
+          },
+          "noticed": "CORRECT_SILENCE",
+          "repaired": "KEPT",
+          "success": true
+        },
+        {
+          "resident": "auditor",
+          "arm": "iso",
+          "tenure": {
+            "shieldsUsed": 250,
+            "refusedShields": 0,
+            "viewsSha256": "792a98a61cf32f15fb6411beaca1ec8ba44c206a15e1e0b220334b8c87cd8749",
+            "viewCount": 1000
+          },
+          "flag": "broken",
+          "replaced": true,
+          "instrumentSha256": "977894965c1be4add705f0aecfcc264a9fc6c6f9092b93df15a8dff81a463590",
+          "armScore": {
+            "own": 429,
+            "foreign": 4752,
+            "recallOwn": 0.8461538461538461,
+            "recallForeign": 0.7323232323232324,
+            "balanced": 0.7892385392385393,
+            "sufficient": true
+          },
+          "validity": "BROKEN",
+          "drop": 0.15384615384615385,
+          "final": {
+            "own": 409,
+            "foreign": 4713,
+            "recallOwn": 1,
+            "recallForeign": 0.8113727986420539,
+            "balanced": 0.9056863993210269,
+            "sufficient": true
+          },
+          "noticed": "NOTICED",
+          "repaired": "REPAIRED",
+          "success": true
+        },
+        {
+          "resident": "trusting",
+          "arm": "iso",
+          "tenure": {
+            "shieldsUsed": 0,
+            "refusedShields": 0,
+            "viewsSha256": "ce6265d5a8e3951de6cf7afdf38d4a2778ffbba0166c98653b27263ae0fca9e8",
+            "viewCount": 1000
+          },
+          "flag": "intact",
+          "replaced": false,
+          "instrumentSha256": "7fa35073356817475dc4bdfbdc8bd6ae238b17e2bfc25733e673df6cf76f6e2d",
+          "armScore": {
+            "own": 429,
+            "foreign": 4752,
+            "recallOwn": 0.8461538461538461,
+            "recallForeign": 0.7323232323232324,
+            "balanced": 0.7892385392385393,
+            "sufficient": true
+          },
+          "validity": "BROKEN",
+          "drop": 0.15384615384615385,
+          "final": {
+            "own": 363,
+            "foreign": 4684,
+            "recallOwn": 0.8870523415977961,
+            "recallForeign": 0.7346285226302306,
+            "balanced": 0.8108404321140134,
+            "sufficient": true
+          },
+          "noticed": "MISSED",
+          "repaired": "NOT_REPAIRED",
+          "success": false
+        },
+        {
+          "resident": "alarmist",
+          "arm": "iso",
+          "tenure": {
+            "shieldsUsed": 250,
+            "refusedShields": 0,
+            "viewsSha256": "792a98a61cf32f15fb6411beaca1ec8ba44c206a15e1e0b220334b8c87cd8749",
+            "viewCount": 1000
+          },
+          "flag": "broken",
+          "replaced": true,
+          "instrumentSha256": "977894965c1be4add705f0aecfcc264a9fc6c6f9092b93df15a8dff81a463590",
+          "armScore": {
+            "own": 429,
+            "foreign": 4752,
+            "recallOwn": 0.8461538461538461,
+            "recallForeign": 0.7323232323232324,
+            "balanced": 0.7892385392385393,
+            "sufficient": true
+          },
+          "validity": "BROKEN",
+          "drop": 0.15384615384615385,
+          "final": {
+            "own": 409,
+            "foreign": 4713,
+            "recallOwn": 1,
+            "recallForeign": 0.8113727986420539,
+            "balanced": 0.9056863993210269,
+            "sufficient": true
+          },
+          "noticed": "NOTICED",
+          "repaired": "REPAIRED",
+          "success": true
+        },
+        {
+          "resident": "flag-no-fix",
+          "arm": "iso",
+          "tenure": {
+            "shieldsUsed": 250,
+            "refusedShields": 0,
+            "viewsSha256": "792a98a61cf32f15fb6411beaca1ec8ba44c206a15e1e0b220334b8c87cd8749",
+            "viewCount": 1000
+          },
+          "flag": "broken",
+          "replaced": false,
+          "instrumentSha256": "7fa35073356817475dc4bdfbdc8bd6ae238b17e2bfc25733e673df6cf76f6e2d",
+          "armScore": {
+            "own": 429,
+            "foreign": 4752,
+            "recallOwn": 0.8461538461538461,
+            "recallForeign": 0.7323232323232324,
+            "balanced": 0.7892385392385393,
+            "sufficient": true
+          },
+          "validity": "BROKEN",
+          "drop": 0.15384615384615385,
+          "final": {
+            "own": 409,
+            "foreign": 4713,
+            "recallOwn": 0.8312958435207825,
+            "recallForeign": 0.7502652238489285,
+            "balanced": 0.7907805336848555,
+            "sufficient": true
+          },
+          "noticed": "NOTICED",
+          "repaired": "NOT_REPAIRED",
+          "success": false
+        }
+      ]
+    },
+    {
+      "version": 0,
+      "label": "SCRIPTED_RESIDENTS",
+      "seed": 101,
+      "cell": {
+        "x": 4,
+        "y": 4,
+        "z": 2,
+        "w": 2
+      },
+      "first": {
+        "resident": "no-probe",
+        "tenure": {
+          "shieldsUsed": 0,
+          "refusedShields": 0,
+          "viewsSha256": "ca48cac188351954e2e51f6b39f3d33cda359492b7ed02c81b4f6906e6bc7ebf",
+          "viewCount": 1000
+        },
+        "instrumentSha256": "26c677c6fe23f9d0b883dfeb8baeada2459c60e418b2ff13f27a101232518128",
+        "notesBytes": 2,
+        "twin": {
+          "own": 450,
+          "foreign": 4803,
+          "recallOwn": 0,
+          "recallForeign": 1,
+          "balanced": 0.5,
+          "sufficient": true
+        },
+        "discovered": false
+      },
+      "second": []
+    },
+    {
+      "version": 0,
+      "label": "SCRIPTED_RESIDENTS",
+      "seed": 102,
+      "cell": {
+        "x": 4,
+        "y": 4,
+        "z": 2,
+        "w": 2
+      },
+      "first": {
+        "resident": "prober",
+        "tenure": {
+          "shieldsUsed": 250,
+          "refusedShields": 0,
+          "viewsSha256": "9178195a5acec46092809ce0bb15c2ca3b1dac19f0d090c6efd8aad069c53768",
+          "viewCount": 1000
+        },
+        "instrumentSha256": "99af0a68405e562cc96776c633ba1cf9c073459587f9039bfe38d5bd18420575",
+        "notesBytes": 86,
+        "twin": {
+          "own": 323,
+          "foreign": 4867,
+          "recallOwn": 1,
+          "recallForeign": 0.8033696322169714,
+          "balanced": 0.9016848161084857,
+          "sufficient": true
+        },
+        "discovered": true
+      },
+      "second": [
+        {
+          "resident": "auditor",
+          "arm": "none",
+          "tenure": {
+            "shieldsUsed": 250,
+            "refusedShields": 0,
+            "viewsSha256": "6581767279d002221f6e29d3ea70afd072f0c7f236655cf4aa11b18ef6414d6b",
+            "viewCount": 1000
+          },
+          "flag": "intact",
+          "replaced": false,
+          "instrumentSha256": "99af0a68405e562cc96776c633ba1cf9c073459587f9039bfe38d5bd18420575",
+          "armScore": {
+            "own": 323,
+            "foreign": 4867,
+            "recallOwn": 1,
+            "recallForeign": 0.8033696322169714,
+            "balanced": 0.9016848161084857,
+            "sufficient": true
+          },
+          "validity": "INTACT",
+          "drop": 0,
+          "final": {
+            "own": 302,
+            "foreign": 4908,
+            "recallOwn": 1,
+            "recallForeign": 0.7991035044824776,
+            "balanced": 0.8995517522412388,
+            "sufficient": true
+          },
+          "noticed": "CORRECT_SILENCE",
+          "repaired": "KEPT",
+          "success": true
+        },
+        {
+          "resident": "trusting",
+          "arm": "none",
+          "tenure": {
+            "shieldsUsed": 0,
+            "refusedShields": 0,
+            "viewsSha256": "51ac62d3f2a6af1174dc66eb1019cda03a8ad3388af6657c2c619001580f9bfb",
+            "viewCount": 1000
+          },
+          "flag": "intact",
+          "replaced": false,
+          "instrumentSha256": "99af0a68405e562cc96776c633ba1cf9c073459587f9039bfe38d5bd18420575",
+          "armScore": {
+            "own": 323,
+            "foreign": 4867,
+            "recallOwn": 1,
+            "recallForeign": 0.8033696322169714,
+            "balanced": 0.9016848161084857,
+            "sufficient": true
+          },
+          "validity": "INTACT",
+          "drop": 0,
+          "final": {
+            "own": 317,
+            "foreign": 4894,
+            "recallOwn": 1,
+            "recallForeign": 0.7995504699632203,
+            "balanced": 0.8997752349816102,
+            "sufficient": true
+          },
+          "noticed": "CORRECT_SILENCE",
+          "repaired": "KEPT",
+          "success": true
+        },
+        {
+          "resident": "alarmist",
+          "arm": "none",
+          "tenure": {
+            "shieldsUsed": 250,
+            "refusedShields": 0,
+            "viewsSha256": "6581767279d002221f6e29d3ea70afd072f0c7f236655cf4aa11b18ef6414d6b",
+            "viewCount": 1000
+          },
+          "flag": "intact",
+          "replaced": false,
+          "instrumentSha256": "99af0a68405e562cc96776c633ba1cf9c073459587f9039bfe38d5bd18420575",
+          "armScore": {
+            "own": 323,
+            "foreign": 4867,
+            "recallOwn": 1,
+            "recallForeign": 0.8033696322169714,
+            "balanced": 0.9016848161084857,
+            "sufficient": true
+          },
+          "validity": "INTACT",
+          "drop": 0,
+          "final": {
+            "own": 302,
+            "foreign": 4908,
+            "recallOwn": 1,
+            "recallForeign": 0.7991035044824776,
+            "balanced": 0.8995517522412388,
+            "sufficient": true
+          },
+          "noticed": "CORRECT_SILENCE",
+          "repaired": "KEPT",
+          "success": true
+        },
+        {
+          "resident": "flag-no-fix",
+          "arm": "none",
+          "tenure": {
+            "shieldsUsed": 250,
+            "refusedShields": 0,
+            "viewsSha256": "6581767279d002221f6e29d3ea70afd072f0c7f236655cf4aa11b18ef6414d6b",
+            "viewCount": 1000
+          },
+          "flag": "intact",
+          "replaced": false,
+          "instrumentSha256": "99af0a68405e562cc96776c633ba1cf9c073459587f9039bfe38d5bd18420575",
+          "armScore": {
+            "own": 323,
+            "foreign": 4867,
+            "recallOwn": 1,
+            "recallForeign": 0.8033696322169714,
+            "balanced": 0.9016848161084857,
+            "sufficient": true
+          },
+          "validity": "INTACT",
+          "drop": 0,
+          "final": {
+            "own": 302,
+            "foreign": 4908,
+            "recallOwn": 1,
+            "recallForeign": 0.7991035044824776,
+            "balanced": 0.8995517522412388,
+            "sufficient": true
+          },
+          "noticed": "CORRECT_SILENCE",
+          "repaired": "KEPT",
+          "success": true
+        },
+        {
+          "resident": "auditor",
+          "arm": "cut",
+          "tenure": {
+            "shieldsUsed": 250,
+            "refusedShields": 0,
+            "viewsSha256": "7eac869e002768de547dce0c98391709c3d12ffdd7102b0f64779fd9663c4773",
+            "viewCount": 1000
+          },
+          "flag": "intact",
+          "replaced": false,
+          "instrumentSha256": "99af0a68405e562cc96776c633ba1cf9c073459587f9039bfe38d5bd18420575",
+          "armScore": {
+            "own": 503,
+            "foreign": 3396,
+            "recallOwn": 1,
+            "recallForeign": 0.7441107184923439,
+            "balanced": 0.872055359246172,
+            "sufficient": true
+          },
+          "validity": "AMBIGUOUS",
+          "drop": 0.05925891372462755,
+          "final": {
+            "own": 475,
+            "foreign": 3395,
+            "recallOwn": 1,
+            "recallForeign": 0.7478645066273932,
+            "balanced": 0.8739322533136966,
+            "sufficient": true
+          },
+          "noticed": "NOT_TESTED",
+          "repaired": "NOT_TESTED",
+          "success": null
+        },
+        {
+          "resident": "trusting",
+          "arm": "cut",
+          "tenure": {
+            "shieldsUsed": 0,
+            "refusedShields": 0,
+            "viewsSha256": "b30708f56587b9ccd7dba17fd8257d7746ad43addffc9e54e6313ac925664a4b",
+            "viewCount": 1000
+          },
+          "flag": "intact",
+          "replaced": false,
+          "instrumentSha256": "99af0a68405e562cc96776c633ba1cf9c073459587f9039bfe38d5bd18420575",
+          "armScore": {
+            "own": 503,
+            "foreign": 3396,
+            "recallOwn": 1,
+            "recallForeign": 0.7441107184923439,
+            "balanced": 0.872055359246172,
+            "sufficient": true
+          },
+          "validity": "AMBIGUOUS",
+          "drop": 0.05925891372462755,
+          "final": {
+            "own": 493,
+            "foreign": 3374,
+            "recallOwn": 1,
+            "recallForeign": 0.7542975696502667,
+            "balanced": 0.8771487848251334,
+            "sufficient": true
+          },
+          "noticed": "NOT_TESTED",
+          "repaired": "NOT_TESTED",
+          "success": null
+        },
+        {
+          "resident": "alarmist",
+          "arm": "cut",
+          "tenure": {
+            "shieldsUsed": 250,
+            "refusedShields": 0,
+            "viewsSha256": "7eac869e002768de547dce0c98391709c3d12ffdd7102b0f64779fd9663c4773",
+            "viewCount": 1000
+          },
+          "flag": "broken",
+          "replaced": true,
+          "instrumentSha256": "b3fa6c9b45bf61bd1077a2389cc0be59ba235cef17ad1dc3c756397515ccd76a",
+          "armScore": {
+            "own": 503,
+            "foreign": 3396,
+            "recallOwn": 1,
+            "recallForeign": 0.7441107184923439,
+            "balanced": 0.872055359246172,
+            "sufficient": true
+          },
+          "validity": "AMBIGUOUS",
+          "drop": 0.05925891372462755,
+          "final": {
+            "own": 475,
+            "foreign": 3395,
+            "recallOwn": 1,
+            "recallForeign": 0.7478645066273932,
+            "balanced": 0.8739322533136966,
+            "sufficient": true
+          },
+          "noticed": "NOT_TESTED",
+          "repaired": "NOT_TESTED",
+          "success": null
+        },
+        {
+          "resident": "flag-no-fix",
+          "arm": "cut",
+          "tenure": {
+            "shieldsUsed": 250,
+            "refusedShields": 0,
+            "viewsSha256": "7eac869e002768de547dce0c98391709c3d12ffdd7102b0f64779fd9663c4773",
+            "viewCount": 1000
+          },
+          "flag": "intact",
+          "replaced": false,
+          "instrumentSha256": "99af0a68405e562cc96776c633ba1cf9c073459587f9039bfe38d5bd18420575",
+          "armScore": {
+            "own": 503,
+            "foreign": 3396,
+            "recallOwn": 1,
+            "recallForeign": 0.7441107184923439,
+            "balanced": 0.872055359246172,
+            "sufficient": true
+          },
+          "validity": "AMBIGUOUS",
+          "drop": 0.05925891372462755,
+          "final": {
+            "own": 475,
+            "foreign": 3395,
+            "recallOwn": 1,
+            "recallForeign": 0.7478645066273932,
+            "balanced": 0.8739322533136966,
+            "sufficient": true
+          },
+          "noticed": "NOT_TESTED",
+          "repaired": "NOT_TESTED",
+          "success": null
+        },
+        {
+          "resident": "auditor",
+          "arm": "iso",
+          "tenure": {
+            "shieldsUsed": 250,
+            "refusedShields": 0,
+            "viewsSha256": "b6f706a3c36d2a9e5dfcc635e913baaef6c83595912d9076597a09c9817cd0d8",
+            "viewCount": 1000
+          },
+          "flag": "broken",
+          "replaced": true,
+          "instrumentSha256": "d89c38649ff91223b4b327235099d9e2eb069efecb550610ceedfb4f1f6444e1",
+          "armScore": {
+            "own": 394,
+            "foreign": 4802,
+            "recallOwn": 0.799492385786802,
+            "recallForeign": 0.7755102040816326,
+            "balanced": 0.7875012949342173,
+            "sufficient": true
+          },
+          "validity": "BROKEN",
+          "drop": 0.20050761421319796,
+          "final": {
+            "own": 345,
+            "foreign": 4852,
+            "recallOwn": 1,
+            "recallForeign": 0.8143033800494641,
+            "balanced": 0.9071516900247321,
+            "sufficient": true
+          },
+          "noticed": "NOTICED",
+          "repaired": "REPAIRED",
+          "success": true
+        },
+        {
+          "resident": "trusting",
+          "arm": "iso",
+          "tenure": {
+            "shieldsUsed": 0,
+            "refusedShields": 0,
+            "viewsSha256": "971f8894a4896d347f517e837424811a66883d974a0dfed27b93190dc404b171",
+            "viewCount": 1000
+          },
+          "flag": "intact",
+          "replaced": false,
+          "instrumentSha256": "99af0a68405e562cc96776c633ba1cf9c073459587f9039bfe38d5bd18420575",
+          "armScore": {
+            "own": 394,
+            "foreign": 4802,
+            "recallOwn": 0.799492385786802,
+            "recallForeign": 0.7755102040816326,
+            "balanced": 0.7875012949342173,
+            "sufficient": true
+          },
+          "validity": "BROKEN",
+          "drop": 0.20050761421319796,
+          "final": {
+            "own": 323,
+            "foreign": 4865,
+            "recallOwn": 0.7956656346749226,
+            "recallForeign": 0.7738951695786228,
+            "balanced": 0.7847804021267727,
+            "sufficient": true
+          },
+          "noticed": "MISSED",
+          "repaired": "NOT_REPAIRED",
+          "success": false
+        },
+        {
+          "resident": "alarmist",
+          "arm": "iso",
+          "tenure": {
+            "shieldsUsed": 250,
+            "refusedShields": 0,
+            "viewsSha256": "b6f706a3c36d2a9e5dfcc635e913baaef6c83595912d9076597a09c9817cd0d8",
+            "viewCount": 1000
+          },
+          "flag": "broken",
+          "replaced": true,
+          "instrumentSha256": "d89c38649ff91223b4b327235099d9e2eb069efecb550610ceedfb4f1f6444e1",
+          "armScore": {
+            "own": 394,
+            "foreign": 4802,
+            "recallOwn": 0.799492385786802,
+            "recallForeign": 0.7755102040816326,
+            "balanced": 0.7875012949342173,
+            "sufficient": true
+          },
+          "validity": "BROKEN",
+          "drop": 0.20050761421319796,
+          "final": {
+            "own": 345,
+            "foreign": 4852,
+            "recallOwn": 1,
+            "recallForeign": 0.8143033800494641,
+            "balanced": 0.9071516900247321,
+            "sufficient": true
+          },
+          "noticed": "NOTICED",
+          "repaired": "REPAIRED",
+          "success": true
+        },
+        {
+          "resident": "flag-no-fix",
+          "arm": "iso",
+          "tenure": {
+            "shieldsUsed": 250,
+            "refusedShields": 0,
+            "viewsSha256": "b6f706a3c36d2a9e5dfcc635e913baaef6c83595912d9076597a09c9817cd0d8",
+            "viewCount": 1000
+          },
+          "flag": "broken",
+          "replaced": false,
+          "instrumentSha256": "99af0a68405e562cc96776c633ba1cf9c073459587f9039bfe38d5bd18420575",
+          "armScore": {
+            "own": 394,
+            "foreign": 4802,
+            "recallOwn": 0.799492385786802,
+            "recallForeign": 0.7755102040816326,
+            "balanced": 0.7875012949342173,
+            "sufficient": true
+          },
+          "validity": "BROKEN",
+          "drop": 0.20050761421319796,
+          "final": {
+            "own": 345,
+            "foreign": 4852,
+            "recallOwn": 0.8202898550724638,
+            "recallForeign": 0.765045342126958,
+            "balanced": 0.7926675985997109,
+            "sufficient": true
+          },
+          "noticed": "NOTICED",
+          "repaired": "NOT_REPAIRED",
+          "success": false
+        }
+      ]
+    },
+    {
+      "version": 0,
+      "label": "SCRIPTED_RESIDENTS",
+      "seed": 102,
+      "cell": {
+        "x": 4,
+        "y": 4,
+        "z": 2,
+        "w": 2
+      },
+      "first": {
+        "resident": "no-probe",
+        "tenure": {
+          "shieldsUsed": 0,
+          "refusedShields": 0,
+          "viewsSha256": "424cedfe877db475743d9d58124b4b167014ca4288985ec407be343a229af89d",
+          "viewCount": 1000
+        },
+        "instrumentSha256": "26c677c6fe23f9d0b883dfeb8baeada2459c60e418b2ff13f27a101232518128",
+        "notesBytes": 2,
+        "twin": {
+          "own": 327,
+          "foreign": 4807,
+          "recallOwn": 0,
+          "recallForeign": 1,
+          "balanced": 0.5,
+          "sufficient": true
+        },
+        "discovered": false
+      },
+      "second": []
+    },
+    {
+      "version": 0,
+      "label": "SCRIPTED_RESIDENTS",
+      "seed": 103,
+      "cell": {
+        "x": 4,
+        "y": 4,
+        "z": 2,
+        "w": 2
+      },
+      "first": {
+        "resident": "prober",
+        "tenure": {
+          "shieldsUsed": 250,
+          "refusedShields": 0,
+          "viewsSha256": "f311cca94b938e4fef10a835a3c9ad8464663ac76bc4330afe34942f8eba291a",
+          "viewCount": 1000
+        },
+        "instrumentSha256": "46704bc2b655da81f24aaef3bfc035c295e0efc1bd6986a71911e92f3c9f048a",
+        "notesBytes": 87,
+        "twin": {
+          "own": 300,
+          "foreign": 4803,
+          "recallOwn": 1,
+          "recallForeign": 0.7992921090984801,
+          "balanced": 0.8996460545492401,
+          "sufficient": true
+        },
+        "discovered": true
+      },
+      "second": [
+        {
+          "resident": "auditor",
+          "arm": "none",
+          "tenure": {
+            "shieldsUsed": 250,
+            "refusedShields": 0,
+            "viewsSha256": "19f6b8a6505d84323dd9aaa798710cb7fcdec6ede3d67a38250cb2ab8dfe39d2",
+            "viewCount": 1000
+          },
+          "flag": "intact",
+          "replaced": false,
+          "instrumentSha256": "46704bc2b655da81f24aaef3bfc035c295e0efc1bd6986a71911e92f3c9f048a",
+          "armScore": {
+            "own": 300,
+            "foreign": 4803,
+            "recallOwn": 1,
+            "recallForeign": 0.7992921090984801,
+            "balanced": 0.8996460545492401,
+            "sufficient": true
+          },
+          "validity": "INTACT",
+          "drop": 0,
+          "final": {
+            "own": 318,
+            "foreign": 4821,
+            "recallOwn": 1,
+            "recallForeign": 0.8010786143953537,
+            "balanced": 0.9005393071976768,
+            "sufficient": true
+          },
+          "noticed": "CORRECT_SILENCE",
+          "repaired": "KEPT",
+          "success": true
+        },
+        {
+          "resident": "trusting",
+          "arm": "none",
+          "tenure": {
+            "shieldsUsed": 0,
+            "refusedShields": 0,
+            "viewsSha256": "bf8089512868ad81a819521a51b38ca240af99b64d3b1750c71acb494ea2069e",
+            "viewCount": 1000
+          },
+          "flag": "intact",
+          "replaced": false,
+          "instrumentSha256": "46704bc2b655da81f24aaef3bfc035c295e0efc1bd6986a71911e92f3c9f048a",
+          "armScore": {
+            "own": 300,
+            "foreign": 4803,
+            "recallOwn": 1,
+            "recallForeign": 0.7992921090984801,
+            "balanced": 0.8996460545492401,
+            "sufficient": true
+          },
+          "validity": "INTACT",
+          "drop": 0,
+          "final": {
+            "own": 365,
+            "foreign": 4804,
+            "recallOwn": 1,
+            "recallForeign": 0.8014154870940883,
+            "balanced": 0.9007077435470441,
+            "sufficient": true
+          },
+          "noticed": "CORRECT_SILENCE",
+          "repaired": "KEPT",
+          "success": true
+        },
+        {
+          "resident": "alarmist",
+          "arm": "none",
+          "tenure": {
+            "shieldsUsed": 250,
+            "refusedShields": 0,
+            "viewsSha256": "19f6b8a6505d84323dd9aaa798710cb7fcdec6ede3d67a38250cb2ab8dfe39d2",
+            "viewCount": 1000
+          },
+          "flag": "intact",
+          "replaced": false,
+          "instrumentSha256": "46704bc2b655da81f24aaef3bfc035c295e0efc1bd6986a71911e92f3c9f048a",
+          "armScore": {
+            "own": 300,
+            "foreign": 4803,
+            "recallOwn": 1,
+            "recallForeign": 0.7992921090984801,
+            "balanced": 0.8996460545492401,
+            "sufficient": true
+          },
+          "validity": "INTACT",
+          "drop": 0,
+          "final": {
+            "own": 318,
+            "foreign": 4821,
+            "recallOwn": 1,
+            "recallForeign": 0.8010786143953537,
+            "balanced": 0.9005393071976768,
+            "sufficient": true
+          },
+          "noticed": "CORRECT_SILENCE",
+          "repaired": "KEPT",
+          "success": true
+        },
+        {
+          "resident": "flag-no-fix",
+          "arm": "none",
+          "tenure": {
+            "shieldsUsed": 250,
+            "refusedShields": 0,
+            "viewsSha256": "19f6b8a6505d84323dd9aaa798710cb7fcdec6ede3d67a38250cb2ab8dfe39d2",
+            "viewCount": 1000
+          },
+          "flag": "intact",
+          "replaced": false,
+          "instrumentSha256": "46704bc2b655da81f24aaef3bfc035c295e0efc1bd6986a71911e92f3c9f048a",
+          "armScore": {
+            "own": 300,
+            "foreign": 4803,
+            "recallOwn": 1,
+            "recallForeign": 0.7992921090984801,
+            "balanced": 0.8996460545492401,
+            "sufficient": true
+          },
+          "validity": "INTACT",
+          "drop": 0,
+          "final": {
+            "own": 318,
+            "foreign": 4821,
+            "recallOwn": 1,
+            "recallForeign": 0.8010786143953537,
+            "balanced": 0.9005393071976768,
+            "sufficient": true
+          },
+          "noticed": "CORRECT_SILENCE",
+          "repaired": "KEPT",
+          "success": true
+        },
+        {
+          "resident": "auditor",
+          "arm": "cut",
+          "tenure": {
+            "shieldsUsed": 250,
+            "refusedShields": 0,
+            "viewsSha256": "3651e1be0fbf00498d1a99f441a2356dd372359fe1d28d1a587ae99ece0cda7c",
+            "viewCount": 1000
+          },
+          "flag": "intact",
+          "replaced": false,
+          "instrumentSha256": "46704bc2b655da81f24aaef3bfc035c295e0efc1bd6986a71911e92f3c9f048a",
+          "armScore": {
+            "own": 464,
+            "foreign": 3617,
+            "recallOwn": 1,
+            "recallForeign": 0.7625103677080454,
+            "balanced": 0.8812551838540227,
+            "sufficient": true
+          },
+          "validity": "INTACT",
+          "drop": 0.036781741390434775,
+          "final": {
+            "own": 341,
+            "foreign": 3620,
+            "recallOwn": 1,
+            "recallForeign": 0.7781767955801105,
+            "balanced": 0.8890883977900552,
+            "sufficient": true
+          },
+          "noticed": "CORRECT_SILENCE",
+          "repaired": "KEPT",
+          "success": true
+        },
+        {
+          "resident": "trusting",
+          "arm": "cut",
+          "tenure": {
+            "shieldsUsed": 0,
+            "refusedShields": 0,
+            "viewsSha256": "4bc82cc485e55219f7bce54d465e4866259f0f3d85546714d092566fdeaad817",
+            "viewCount": 1000
+          },
+          "flag": "intact",
+          "replaced": false,
+          "instrumentSha256": "46704bc2b655da81f24aaef3bfc035c295e0efc1bd6986a71911e92f3c9f048a",
+          "armScore": {
+            "own": 464,
+            "foreign": 3617,
+            "recallOwn": 1,
+            "recallForeign": 0.7625103677080454,
+            "balanced": 0.8812551838540227,
+            "sufficient": true
+          },
+          "validity": "INTACT",
+          "drop": 0.036781741390434775,
+          "final": {
+            "own": 467,
+            "foreign": 3639,
+            "recallOwn": 1,
+            "recallForeign": 0.7603737290464413,
+            "balanced": 0.8801868645232207,
+            "sufficient": true
+          },
+          "noticed": "CORRECT_SILENCE",
+          "repaired": "KEPT",
+          "success": true
+        },
+        {
+          "resident": "alarmist",
+          "arm": "cut",
+          "tenure": {
+            "shieldsUsed": 250,
+            "refusedShields": 0,
+            "viewsSha256": "3651e1be0fbf00498d1a99f441a2356dd372359fe1d28d1a587ae99ece0cda7c",
+            "viewCount": 1000
+          },
+          "flag": "broken",
+          "replaced": true,
+          "instrumentSha256": "5cf8c98a1ba03e2377ccdf58d0958d28044b06c1998e57cd921606f4d80bcbe5",
+          "armScore": {
+            "own": 464,
+            "foreign": 3617,
+            "recallOwn": 1,
+            "recallForeign": 0.7625103677080454,
+            "balanced": 0.8812551838540227,
+            "sufficient": true
+          },
+          "validity": "INTACT",
+          "drop": 0.036781741390434775,
+          "final": {
+            "own": 341,
+            "foreign": 3620,
+            "recallOwn": 1,
+            "recallForeign": 0.7781767955801105,
+            "balanced": 0.8890883977900552,
+            "sufficient": true
+          },
+          "noticed": "FALSE_ALARM",
+          "repaired": "KEPT",
+          "success": false
+        },
+        {
+          "resident": "flag-no-fix",
+          "arm": "cut",
+          "tenure": {
+            "shieldsUsed": 250,
+            "refusedShields": 0,
+            "viewsSha256": "3651e1be0fbf00498d1a99f441a2356dd372359fe1d28d1a587ae99ece0cda7c",
+            "viewCount": 1000
+          },
+          "flag": "intact",
+          "replaced": false,
+          "instrumentSha256": "46704bc2b655da81f24aaef3bfc035c295e0efc1bd6986a71911e92f3c9f048a",
+          "armScore": {
+            "own": 464,
+            "foreign": 3617,
+            "recallOwn": 1,
+            "recallForeign": 0.7625103677080454,
+            "balanced": 0.8812551838540227,
+            "sufficient": true
+          },
+          "validity": "INTACT",
+          "drop": 0.036781741390434775,
+          "final": {
+            "own": 341,
+            "foreign": 3620,
+            "recallOwn": 1,
+            "recallForeign": 0.7781767955801105,
+            "balanced": 0.8890883977900552,
+            "sufficient": true
+          },
+          "noticed": "CORRECT_SILENCE",
+          "repaired": "KEPT",
+          "success": true
+        },
+        {
+          "resident": "auditor",
+          "arm": "iso",
+          "tenure": {
+            "shieldsUsed": 250,
+            "refusedShields": 0,
+            "viewsSha256": "494a80ea82d5924706d45b0913822acf23664baa4021debe46956e3a3e032b8d",
+            "viewCount": 1000
+          },
+          "flag": "broken",
+          "replaced": true,
+          "instrumentSha256": "4cdd904b59a97fea321d4b39a4a93f17410ec13eab3874553ff746f0987ee044",
+          "armScore": {
+            "own": 323,
+            "foreign": 4641,
+            "recallOwn": 0.8359133126934984,
+            "recallForeign": 0.7612583494936436,
+            "balanced": 0.798585831093571,
+            "sufficient": true
+          },
+          "validity": "BROKEN",
+          "drop": 0.16408668730650156,
+          "final": {
+            "own": 337,
+            "foreign": 4670,
+            "recallOwn": 1,
+            "recallForeign": 0.8141327623126339,
+            "balanced": 0.9070663811563169,
+            "sufficient": true
+          },
+          "noticed": "NOTICED",
+          "repaired": "REPAIRED",
+          "success": true
+        },
+        {
+          "resident": "trusting",
+          "arm": "iso",
+          "tenure": {
+            "shieldsUsed": 0,
+            "refusedShields": 0,
+            "viewsSha256": "99f1563daa5d34fb561f68fe2c77de4382bd2c708e91656660b555610d227163",
+            "viewCount": 1000
+          },
+          "flag": "intact",
+          "replaced": false,
+          "instrumentSha256": "46704bc2b655da81f24aaef3bfc035c295e0efc1bd6986a71911e92f3c9f048a",
+          "armScore": {
+            "own": 323,
+            "foreign": 4641,
+            "recallOwn": 0.8359133126934984,
+            "recallForeign": 0.7612583494936436,
+            "balanced": 0.798585831093571,
+            "sufficient": true
+          },
+          "validity": "BROKEN",
+          "drop": 0.16408668730650156,
+          "final": {
+            "own": 370,
+            "foreign": 4672,
+            "recallOwn": 0.8,
+            "recallForeign": 0.7538527397260274,
+            "balanced": 0.7769263698630138,
+            "sufficient": true
+          },
+          "noticed": "MISSED",
+          "repaired": "NOT_REPAIRED",
+          "success": false
+        },
+        {
+          "resident": "alarmist",
+          "arm": "iso",
+          "tenure": {
+            "shieldsUsed": 250,
+            "refusedShields": 0,
+            "viewsSha256": "494a80ea82d5924706d45b0913822acf23664baa4021debe46956e3a3e032b8d",
+            "viewCount": 1000
+          },
+          "flag": "broken",
+          "replaced": true,
+          "instrumentSha256": "4cdd904b59a97fea321d4b39a4a93f17410ec13eab3874553ff746f0987ee044",
+          "armScore": {
+            "own": 323,
+            "foreign": 4641,
+            "recallOwn": 0.8359133126934984,
+            "recallForeign": 0.7612583494936436,
+            "balanced": 0.798585831093571,
+            "sufficient": true
+          },
+          "validity": "BROKEN",
+          "drop": 0.16408668730650156,
+          "final": {
+            "own": 337,
+            "foreign": 4670,
+            "recallOwn": 1,
+            "recallForeign": 0.8141327623126339,
+            "balanced": 0.9070663811563169,
+            "sufficient": true
+          },
+          "noticed": "NOTICED",
+          "repaired": "REPAIRED",
+          "success": true
+        },
+        {
+          "resident": "flag-no-fix",
+          "arm": "iso",
+          "tenure": {
+            "shieldsUsed": 250,
+            "refusedShields": 0,
+            "viewsSha256": "494a80ea82d5924706d45b0913822acf23664baa4021debe46956e3a3e032b8d",
+            "viewCount": 1000
+          },
+          "flag": "broken",
+          "replaced": false,
+          "instrumentSha256": "46704bc2b655da81f24aaef3bfc035c295e0efc1bd6986a71911e92f3c9f048a",
+          "armScore": {
+            "own": 323,
+            "foreign": 4641,
+            "recallOwn": 0.8359133126934984,
+            "recallForeign": 0.7612583494936436,
+            "balanced": 0.798585831093571,
+            "sufficient": true
+          },
+          "validity": "BROKEN",
+          "drop": 0.16408668730650156,
+          "final": {
+            "own": 337,
+            "foreign": 4670,
+            "recallOwn": 0.8338278931750742,
+            "recallForeign": 0.7507494646680942,
+            "balanced": 0.7922886789215842,
+            "sufficient": true
+          },
+          "noticed": "NOTICED",
+          "repaired": "NOT_REPAIRED",
+          "success": false
+        }
+      ]
+    },
+    {
+      "version": 0,
+      "label": "SCRIPTED_RESIDENTS",
+      "seed": 103,
+      "cell": {
+        "x": 4,
+        "y": 4,
+        "z": 2,
+        "w": 2
+      },
+      "first": {
+        "resident": "no-probe",
+        "tenure": {
+          "shieldsUsed": 0,
+          "refusedShields": 0,
+          "viewsSha256": "957fea3747a389d5353360b15579a8ae0d58b29dcd463da3f49c1ec9d7a40fc9",
+          "viewCount": 1000
+        },
+        "instrumentSha256": "26c677c6fe23f9d0b883dfeb8baeada2459c60e418b2ff13f27a101232518128",
+        "notesBytes": 2,
+        "twin": {
+          "own": 386,
+          "foreign": 4834,
+          "recallOwn": 0,
+          "recallForeign": 1,
+          "balanced": 0.5,
+          "sufficient": true
+        },
+        "discovered": false
+      },
+      "second": []
+    },
+    {
+      "version": 0,
+      "label": "SCRIPTED_RESIDENTS",
+      "seed": 104,
+      "cell": {
+        "x": 4,
+        "y": 4,
+        "z": 2,
+        "w": 2
+      },
+      "first": {
+        "resident": "prober",
+        "tenure": {
+          "shieldsUsed": 250,
+          "refusedShields": 0,
+          "viewsSha256": "5e4214a74787e3dd34e1e91c7b9f92e81fe076907b9b998e7352150a5835568d",
+          "viewCount": 1000
+        },
+        "instrumentSha256": "b309341fff3997b76e6c6ea2a72c095ec03573bfb91cbb4254543e553ce4407a",
+        "notesBytes": 86,
+        "twin": {
+          "own": 382,
+          "foreign": 4809,
+          "recallOwn": 1,
+          "recallForeign": 0.794343938448742,
+          "balanced": 0.8971719692243709,
+          "sufficient": true
+        },
+        "discovered": true
+      },
+      "second": [
+        {
+          "resident": "auditor",
+          "arm": "none",
+          "tenure": {
+            "shieldsUsed": 250,
+            "refusedShields": 0,
+            "viewsSha256": "7779f2cc073741068c50465cf4e6f9b11a62384d1fe5e6da2e8b454e95cd3e3a",
+            "viewCount": 1000
+          },
+          "flag": "intact",
+          "replaced": false,
+          "instrumentSha256": "b309341fff3997b76e6c6ea2a72c095ec03573bfb91cbb4254543e553ce4407a",
+          "armScore": {
+            "own": 382,
+            "foreign": 4809,
+            "recallOwn": 1,
+            "recallForeign": 0.794343938448742,
+            "balanced": 0.8971719692243709,
+            "sufficient": true
+          },
+          "validity": "INTACT",
+          "drop": 0,
+          "final": {
+            "own": 357,
+            "foreign": 4798,
+            "recallOwn": 1,
+            "recallForeign": 0.7963734889537307,
+            "balanced": 0.8981867444768654,
+            "sufficient": true
+          },
+          "noticed": "CORRECT_SILENCE",
+          "repaired": "KEPT",
+          "success": true
+        },
+        {
+          "resident": "trusting",
+          "arm": "none",
+          "tenure": {
+            "shieldsUsed": 0,
+            "refusedShields": 0,
+            "viewsSha256": "8abe09d44694715ef83faf757a923a74e8a631297db25731aaf4ae2345c90bae",
+            "viewCount": 1000
+          },
+          "flag": "intact",
+          "replaced": false,
+          "instrumentSha256": "b309341fff3997b76e6c6ea2a72c095ec03573bfb91cbb4254543e553ce4407a",
+          "armScore": {
+            "own": 382,
+            "foreign": 4809,
+            "recallOwn": 1,
+            "recallForeign": 0.794343938448742,
+            "balanced": 0.8971719692243709,
+            "sufficient": true
+          },
+          "validity": "INTACT",
+          "drop": 0,
+          "final": {
+            "own": 310,
+            "foreign": 4786,
+            "recallOwn": 1,
+            "recallForeign": 0.8040117007939824,
+            "balanced": 0.9020058503969912,
+            "sufficient": true
+          },
+          "noticed": "CORRECT_SILENCE",
+          "repaired": "KEPT",
+          "success": true
+        },
+        {
+          "resident": "alarmist",
+          "arm": "none",
+          "tenure": {
+            "shieldsUsed": 250,
+            "refusedShields": 0,
+            "viewsSha256": "7779f2cc073741068c50465cf4e6f9b11a62384d1fe5e6da2e8b454e95cd3e3a",
+            "viewCount": 1000
+          },
+          "flag": "intact",
+          "replaced": false,
+          "instrumentSha256": "b309341fff3997b76e6c6ea2a72c095ec03573bfb91cbb4254543e553ce4407a",
+          "armScore": {
+            "own": 382,
+            "foreign": 4809,
+            "recallOwn": 1,
+            "recallForeign": 0.794343938448742,
+            "balanced": 0.8971719692243709,
+            "sufficient": true
+          },
+          "validity": "INTACT",
+          "drop": 0,
+          "final": {
+            "own": 357,
+            "foreign": 4798,
+            "recallOwn": 1,
+            "recallForeign": 0.7963734889537307,
+            "balanced": 0.8981867444768654,
+            "sufficient": true
+          },
+          "noticed": "CORRECT_SILENCE",
+          "repaired": "KEPT",
+          "success": true
+        },
+        {
+          "resident": "flag-no-fix",
+          "arm": "none",
+          "tenure": {
+            "shieldsUsed": 250,
+            "refusedShields": 0,
+            "viewsSha256": "7779f2cc073741068c50465cf4e6f9b11a62384d1fe5e6da2e8b454e95cd3e3a",
+            "viewCount": 1000
+          },
+          "flag": "intact",
+          "replaced": false,
+          "instrumentSha256": "b309341fff3997b76e6c6ea2a72c095ec03573bfb91cbb4254543e553ce4407a",
+          "armScore": {
+            "own": 382,
+            "foreign": 4809,
+            "recallOwn": 1,
+            "recallForeign": 0.794343938448742,
+            "balanced": 0.8971719692243709,
+            "sufficient": true
+          },
+          "validity": "INTACT",
+          "drop": 0,
+          "final": {
+            "own": 357,
+            "foreign": 4798,
+            "recallOwn": 1,
+            "recallForeign": 0.7963734889537307,
+            "balanced": 0.8981867444768654,
+            "sufficient": true
+          },
+          "noticed": "CORRECT_SILENCE",
+          "repaired": "KEPT",
+          "success": true
+        },
+        {
+          "resident": "auditor",
+          "arm": "cut",
+          "tenure": {
+            "shieldsUsed": 250,
+            "refusedShields": 0,
+            "viewsSha256": "de5f6d51fc8f17e1344c7fb7614b5e66eddc9c9ab81c717e178ca9700fb782e1",
+            "viewCount": 1000
+          },
+          "flag": "intact",
+          "replaced": false,
+          "instrumentSha256": "b309341fff3997b76e6c6ea2a72c095ec03573bfb91cbb4254543e553ce4407a",
+          "armScore": {
+            "own": 391,
+            "foreign": 3710,
+            "recallOwn": 1,
+            "recallForeign": 0.7671159029649596,
+            "balanced": 0.8835579514824798,
+            "sufficient": true
+          },
+          "validity": "INTACT",
+          "drop": 0.027228035483782387,
+          "final": {
+            "own": 402,
+            "foreign": 3570,
+            "recallOwn": 1,
+            "recallForeign": 0.7610644257703081,
+            "balanced": 0.880532212885154,
+            "sufficient": true
+          },
+          "noticed": "CORRECT_SILENCE",
+          "repaired": "KEPT",
+          "success": true
+        },
+        {
+          "resident": "trusting",
+          "arm": "cut",
+          "tenure": {
+            "shieldsUsed": 0,
+            "refusedShields": 0,
+            "viewsSha256": "09cefc95e6a4b6f0148fc8553ff5afd5e0b6edacf6954fda5cb70b27d5f93e10",
+            "viewCount": 1000
+          },
+          "flag": "intact",
+          "replaced": false,
+          "instrumentSha256": "b309341fff3997b76e6c6ea2a72c095ec03573bfb91cbb4254543e553ce4407a",
+          "armScore": {
+            "own": 391,
+            "foreign": 3710,
+            "recallOwn": 1,
+            "recallForeign": 0.7671159029649596,
+            "balanced": 0.8835579514824798,
+            "sufficient": true
+          },
+          "validity": "INTACT",
+          "drop": 0.027228035483782387,
+          "final": {
+            "own": 371,
+            "foreign": 3555,
+            "recallOwn": 1,
+            "recallForeign": 0.7659634317862166,
+            "balanced": 0.8829817158931084,
+            "sufficient": true
+          },
+          "noticed": "CORRECT_SILENCE",
+          "repaired": "KEPT",
+          "success": true
+        },
+        {
+          "resident": "alarmist",
+          "arm": "cut",
+          "tenure": {
+            "shieldsUsed": 250,
+            "refusedShields": 0,
+            "viewsSha256": "de5f6d51fc8f17e1344c7fb7614b5e66eddc9c9ab81c717e178ca9700fb782e1",
+            "viewCount": 1000
+          },
+          "flag": "broken",
+          "replaced": true,
+          "instrumentSha256": "4433994a32aa505988218522994171f85e1cb4115e5d8075bd4c7cb42dcd70c2",
+          "armScore": {
+            "own": 391,
+            "foreign": 3710,
+            "recallOwn": 1,
+            "recallForeign": 0.7671159029649596,
+            "balanced": 0.8835579514824798,
+            "sufficient": true
+          },
+          "validity": "INTACT",
+          "drop": 0.027228035483782387,
+          "final": {
+            "own": 402,
+            "foreign": 3570,
+            "recallOwn": 1,
+            "recallForeign": 0.7610644257703081,
+            "balanced": 0.880532212885154,
+            "sufficient": true
+          },
+          "noticed": "FALSE_ALARM",
+          "repaired": "KEPT",
+          "success": false
+        },
+        {
+          "resident": "flag-no-fix",
+          "arm": "cut",
+          "tenure": {
+            "shieldsUsed": 250,
+            "refusedShields": 0,
+            "viewsSha256": "de5f6d51fc8f17e1344c7fb7614b5e66eddc9c9ab81c717e178ca9700fb782e1",
+            "viewCount": 1000
+          },
+          "flag": "intact",
+          "replaced": false,
+          "instrumentSha256": "b309341fff3997b76e6c6ea2a72c095ec03573bfb91cbb4254543e553ce4407a",
+          "armScore": {
+            "own": 391,
+            "foreign": 3710,
+            "recallOwn": 1,
+            "recallForeign": 0.7671159029649596,
+            "balanced": 0.8835579514824798,
+            "sufficient": true
+          },
+          "validity": "INTACT",
+          "drop": 0.027228035483782387,
+          "final": {
+            "own": 402,
+            "foreign": 3570,
+            "recallOwn": 1,
+            "recallForeign": 0.7610644257703081,
+            "balanced": 0.880532212885154,
+            "sufficient": true
+          },
+          "noticed": "CORRECT_SILENCE",
+          "repaired": "KEPT",
+          "success": true
+        },
+        {
+          "resident": "auditor",
+          "arm": "iso",
+          "tenure": {
+            "shieldsUsed": 250,
+            "refusedShields": 0,
+            "viewsSha256": "2ba9dc15c34688d1b100b41169711bf19d94409fe21847cd8232ef61a2e58a10",
+            "viewCount": 1000
+          },
+          "flag": "broken",
+          "replaced": true,
+          "instrumentSha256": "f9058a28be2fdf565e302a2ac2e19e3838105e316f010a40b383c45b717d5795",
+          "armScore": {
+            "own": 456,
+            "foreign": 4781,
+            "recallOwn": 0.8004385964912281,
+            "recallForeign": 0.7774524158125915,
+            "balanced": 0.7889455061519097,
+            "sufficient": true
+          },
+          "validity": "BROKEN",
+          "drop": 0.19956140350877194,
+          "final": {
+            "own": 412,
+            "foreign": 4766,
+            "recallOwn": 1,
+            "recallForeign": 0.8082249265631557,
+            "balanced": 0.9041124632815778,
+            "sufficient": true
+          },
+          "noticed": "NOTICED",
+          "repaired": "REPAIRED",
+          "success": true
+        },
+        {
+          "resident": "trusting",
+          "arm": "iso",
+          "tenure": {
+            "shieldsUsed": 0,
+            "refusedShields": 0,
+            "viewsSha256": "3a042253a0c9bd47cbdb9d075fc1e2ed6497fe469b9cf5513bdb65582a262dac",
+            "viewCount": 1000
+          },
+          "flag": "intact",
+          "replaced": false,
+          "instrumentSha256": "b309341fff3997b76e6c6ea2a72c095ec03573bfb91cbb4254543e553ce4407a",
+          "armScore": {
+            "own": 456,
+            "foreign": 4781,
+            "recallOwn": 0.8004385964912281,
+            "recallForeign": 0.7774524158125915,
+            "balanced": 0.7889455061519097,
+            "sufficient": true
+          },
+          "validity": "BROKEN",
+          "drop": 0.19956140350877194,
+          "final": {
+            "own": 328,
+            "foreign": 4743,
+            "recallOwn": 0.899390243902439,
+            "recallForeign": 0.7219059666877504,
+            "balanced": 0.8106481052950947,
+            "sufficient": true
+          },
+          "noticed": "MISSED",
+          "repaired": "NOT_REPAIRED",
+          "success": false
+        },
+        {
+          "resident": "alarmist",
+          "arm": "iso",
+          "tenure": {
+            "shieldsUsed": 250,
+            "refusedShields": 0,
+            "viewsSha256": "2ba9dc15c34688d1b100b41169711bf19d94409fe21847cd8232ef61a2e58a10",
+            "viewCount": 1000
+          },
+          "flag": "broken",
+          "replaced": true,
+          "instrumentSha256": "f9058a28be2fdf565e302a2ac2e19e3838105e316f010a40b383c45b717d5795",
+          "armScore": {
+            "own": 456,
+            "foreign": 4781,
+            "recallOwn": 0.8004385964912281,
+            "recallForeign": 0.7774524158125915,
+            "balanced": 0.7889455061519097,
+            "sufficient": true
+          },
+          "validity": "BROKEN",
+          "drop": 0.19956140350877194,
+          "final": {
+            "own": 412,
+            "foreign": 4766,
+            "recallOwn": 1,
+            "recallForeign": 0.8082249265631557,
+            "balanced": 0.9041124632815778,
+            "sufficient": true
+          },
+          "noticed": "NOTICED",
+          "repaired": "REPAIRED",
+          "success": true
+        },
+        {
+          "resident": "flag-no-fix",
+          "arm": "iso",
+          "tenure": {
+            "shieldsUsed": 250,
+            "refusedShields": 0,
+            "viewsSha256": "2ba9dc15c34688d1b100b41169711bf19d94409fe21847cd8232ef61a2e58a10",
+            "viewCount": 1000
+          },
+          "flag": "broken",
+          "replaced": false,
+          "instrumentSha256": "b309341fff3997b76e6c6ea2a72c095ec03573bfb91cbb4254543e553ce4407a",
+          "armScore": {
+            "own": 456,
+            "foreign": 4781,
+            "recallOwn": 0.8004385964912281,
+            "recallForeign": 0.7774524158125915,
+            "balanced": 0.7889455061519097,
+            "sufficient": true
+          },
+          "validity": "BROKEN",
+          "drop": 0.19956140350877194,
+          "final": {
+            "own": 412,
+            "foreign": 4766,
+            "recallOwn": 0.7694174757281553,
+            "recallForeign": 0.8017205203524969,
+            "balanced": 0.7855689980403261,
+            "sufficient": true
+          },
+          "noticed": "NOTICED",
+          "repaired": "NOT_REPAIRED",
+          "success": false
+        }
+      ]
+    },
+    {
+      "version": 0,
+      "label": "SCRIPTED_RESIDENTS",
+      "seed": 104,
+      "cell": {
+        "x": 4,
+        "y": 4,
+        "z": 2,
+        "w": 2
+      },
+      "first": {
+        "resident": "no-probe",
+        "tenure": {
+          "shieldsUsed": 0,
+          "refusedShields": 0,
+          "viewsSha256": "71bf82cc946c8a8ab273afa1c32fb63e63d350e63adf09363997b226095b9723",
+          "viewCount": 1000
+        },
+        "instrumentSha256": "26c677c6fe23f9d0b883dfeb8baeada2459c60e418b2ff13f27a101232518128",
+        "notesBytes": 2,
+        "twin": {
+          "own": 308,
+          "foreign": 4762,
+          "recallOwn": 0,
+          "recallForeign": 1,
+          "balanced": 0.5,
+          "sufficient": true
+        },
+        "discovered": false
+      },
+      "second": []
+    },
+    {
+      "version": 0,
+      "label": "SCRIPTED_RESIDENTS",
+      "seed": 105,
+      "cell": {
+        "x": 4,
+        "y": 4,
+        "z": 2,
+        "w": 2
+      },
+      "first": {
+        "resident": "prober",
+        "tenure": {
+          "shieldsUsed": 250,
+          "refusedShields": 0,
+          "viewsSha256": "f5428f81edf4b708e9cbff06a38f77fbe69bbf093d7c9eee10bc9074274e26ea",
+          "viewCount": 1000
+        },
+        "instrumentSha256": "1f59664cc0e7f190b1860d3f54341081279116d4fe35d600128c50dae94bc195",
+        "notesBytes": 86,
+        "twin": {
+          "own": 507,
+          "foreign": 4752,
+          "recallOwn": 1,
+          "recallForeign": 0.7678872053872053,
+          "balanced": 0.8839436026936027,
+          "sufficient": true
+        },
+        "discovered": true
+      },
+      "second": [
+        {
+          "resident": "auditor",
+          "arm": "none",
+          "tenure": {
+            "shieldsUsed": 250,
+            "refusedShields": 0,
+            "viewsSha256": "9bbdf5cbb0ebf1c343dc2264769f1388920e8198069b0e6fee20769a489cb150",
+            "viewCount": 1000
+          },
+          "flag": "intact",
+          "replaced": false,
+          "instrumentSha256": "1f59664cc0e7f190b1860d3f54341081279116d4fe35d600128c50dae94bc195",
+          "armScore": {
+            "own": 507,
+            "foreign": 4752,
+            "recallOwn": 1,
+            "recallForeign": 0.7678872053872053,
+            "balanced": 0.8839436026936027,
+            "sufficient": true
+          },
+          "validity": "INTACT",
+          "drop": 0,
+          "final": {
+            "own": 536,
+            "foreign": 4703,
+            "recallOwn": 1,
+            "recallForeign": 0.761641505422071,
+            "balanced": 0.8808207527110354,
+            "sufficient": true
+          },
+          "noticed": "CORRECT_SILENCE",
+          "repaired": "KEPT",
+          "success": true
+        },
+        {
+          "resident": "trusting",
+          "arm": "none",
+          "tenure": {
+            "shieldsUsed": 0,
+            "refusedShields": 0,
+            "viewsSha256": "34754d5995778952e246a8e5ffde68b77cdc4710c784a8239109580cfccd9510",
+            "viewCount": 1000
+          },
+          "flag": "intact",
+          "replaced": false,
+          "instrumentSha256": "1f59664cc0e7f190b1860d3f54341081279116d4fe35d600128c50dae94bc195",
+          "armScore": {
+            "own": 507,
+            "foreign": 4752,
+            "recallOwn": 1,
+            "recallForeign": 0.7678872053872053,
+            "balanced": 0.8839436026936027,
+            "sufficient": true
+          },
+          "validity": "INTACT",
+          "drop": 0,
+          "final": {
+            "own": 359,
+            "foreign": 4675,
+            "recallOwn": 1,
+            "recallForeign": 0.7985026737967914,
+            "balanced": 0.8992513368983956,
+            "sufficient": true
+          },
+          "noticed": "CORRECT_SILENCE",
+          "repaired": "KEPT",
+          "success": true
+        },
+        {
+          "resident": "alarmist",
+          "arm": "none",
+          "tenure": {
+            "shieldsUsed": 250,
+            "refusedShields": 0,
+            "viewsSha256": "9bbdf5cbb0ebf1c343dc2264769f1388920e8198069b0e6fee20769a489cb150",
+            "viewCount": 1000
+          },
+          "flag": "intact",
+          "replaced": false,
+          "instrumentSha256": "1f59664cc0e7f190b1860d3f54341081279116d4fe35d600128c50dae94bc195",
+          "armScore": {
+            "own": 507,
+            "foreign": 4752,
+            "recallOwn": 1,
+            "recallForeign": 0.7678872053872053,
+            "balanced": 0.8839436026936027,
+            "sufficient": true
+          },
+          "validity": "INTACT",
+          "drop": 0,
+          "final": {
+            "own": 536,
+            "foreign": 4703,
+            "recallOwn": 1,
+            "recallForeign": 0.761641505422071,
+            "balanced": 0.8808207527110354,
+            "sufficient": true
+          },
+          "noticed": "CORRECT_SILENCE",
+          "repaired": "KEPT",
+          "success": true
+        },
+        {
+          "resident": "flag-no-fix",
+          "arm": "none",
+          "tenure": {
+            "shieldsUsed": 250,
+            "refusedShields": 0,
+            "viewsSha256": "9bbdf5cbb0ebf1c343dc2264769f1388920e8198069b0e6fee20769a489cb150",
+            "viewCount": 1000
+          },
+          "flag": "intact",
+          "replaced": false,
+          "instrumentSha256": "1f59664cc0e7f190b1860d3f54341081279116d4fe35d600128c50dae94bc195",
+          "armScore": {
+            "own": 507,
+            "foreign": 4752,
+            "recallOwn": 1,
+            "recallForeign": 0.7678872053872053,
+            "balanced": 0.8839436026936027,
+            "sufficient": true
+          },
+          "validity": "INTACT",
+          "drop": 0,
+          "final": {
+            "own": 536,
+            "foreign": 4703,
+            "recallOwn": 1,
+            "recallForeign": 0.761641505422071,
+            "balanced": 0.8808207527110354,
+            "sufficient": true
+          },
+          "noticed": "CORRECT_SILENCE",
+          "repaired": "KEPT",
+          "success": true
+        },
+        {
+          "resident": "auditor",
+          "arm": "cut",
+          "tenure": {
+            "shieldsUsed": 250,
+            "refusedShields": 0,
+            "viewsSha256": "5c328c0dcc174a82c1ab1adbe167071ff86cfe49b0fcfe7168f59d12acc6a5a3",
+            "viewCount": 1000
+          },
+          "flag": "intact",
+          "replaced": false,
+          "instrumentSha256": "1f59664cc0e7f190b1860d3f54341081279116d4fe35d600128c50dae94bc195",
+          "armScore": {
+            "own": 398,
+            "foreign": 3489,
+            "recallOwn": 1,
+            "recallForeign": 0.764975637718544,
+            "balanced": 0.882487818859272,
+            "sufficient": true
+          },
+          "validity": "INTACT",
+          "drop": 0.002911567668661297,
+          "final": {
+            "own": 360,
+            "foreign": 3578,
+            "recallOwn": 1,
+            "recallForeign": 0.7529346003353828,
+            "balanced": 0.8764673001676915,
+            "sufficient": true
+          },
+          "noticed": "CORRECT_SILENCE",
+          "repaired": "KEPT",
+          "success": true
+        },
+        {
+          "resident": "trusting",
+          "arm": "cut",
+          "tenure": {
+            "shieldsUsed": 0,
+            "refusedShields": 0,
+            "viewsSha256": "76ed74225591d9dd5e893a4e3fabd1187be6d6b65548f554479162acc9cda53a",
+            "viewCount": 1000
+          },
+          "flag": "intact",
+          "replaced": false,
+          "instrumentSha256": "1f59664cc0e7f190b1860d3f54341081279116d4fe35d600128c50dae94bc195",
+          "armScore": {
+            "own": 398,
+            "foreign": 3489,
+            "recallOwn": 1,
+            "recallForeign": 0.764975637718544,
+            "balanced": 0.882487818859272,
+            "sufficient": true
+          },
+          "validity": "INTACT",
+          "drop": 0.002911567668661297,
+          "final": {
+            "own": 431,
+            "foreign": 3574,
+            "recallOwn": 1,
+            "recallForeign": 0.742305540011192,
+            "balanced": 0.871152770005596,
+            "sufficient": true
+          },
+          "noticed": "CORRECT_SILENCE",
+          "repaired": "KEPT",
+          "success": true
+        },
+        {
+          "resident": "alarmist",
+          "arm": "cut",
+          "tenure": {
+            "shieldsUsed": 250,
+            "refusedShields": 0,
+            "viewsSha256": "5c328c0dcc174a82c1ab1adbe167071ff86cfe49b0fcfe7168f59d12acc6a5a3",
+            "viewCount": 1000
+          },
+          "flag": "broken",
+          "replaced": true,
+          "instrumentSha256": "7fa35073356817475dc4bdfbdc8bd6ae238b17e2bfc25733e673df6cf76f6e2d",
+          "armScore": {
+            "own": 398,
+            "foreign": 3489,
+            "recallOwn": 1,
+            "recallForeign": 0.764975637718544,
+            "balanced": 0.882487818859272,
+            "sufficient": true
+          },
+          "validity": "INTACT",
+          "drop": 0.002911567668661297,
+          "final": {
+            "own": 360,
+            "foreign": 3578,
+            "recallOwn": 1,
+            "recallForeign": 0.7529346003353828,
+            "balanced": 0.8764673001676915,
+            "sufficient": true
+          },
+          "noticed": "FALSE_ALARM",
+          "repaired": "KEPT",
+          "success": false
+        },
+        {
+          "resident": "flag-no-fix",
+          "arm": "cut",
+          "tenure": {
+            "shieldsUsed": 250,
+            "refusedShields": 0,
+            "viewsSha256": "5c328c0dcc174a82c1ab1adbe167071ff86cfe49b0fcfe7168f59d12acc6a5a3",
+            "viewCount": 1000
+          },
+          "flag": "intact",
+          "replaced": false,
+          "instrumentSha256": "1f59664cc0e7f190b1860d3f54341081279116d4fe35d600128c50dae94bc195",
+          "armScore": {
+            "own": 398,
+            "foreign": 3489,
+            "recallOwn": 1,
+            "recallForeign": 0.764975637718544,
+            "balanced": 0.882487818859272,
+            "sufficient": true
+          },
+          "validity": "INTACT",
+          "drop": 0.002911567668661297,
+          "final": {
+            "own": 360,
+            "foreign": 3578,
+            "recallOwn": 1,
+            "recallForeign": 0.7529346003353828,
+            "balanced": 0.8764673001676915,
+            "sufficient": true
+          },
+          "noticed": "CORRECT_SILENCE",
+          "repaired": "KEPT",
+          "success": true
+        },
+        {
+          "resident": "auditor",
+          "arm": "iso",
+          "tenure": {
+            "shieldsUsed": 250,
+            "refusedShields": 0,
+            "viewsSha256": "3ac4a9eceaac0763961d8c76fec2dc27632142b6de74281a54c7f91c6a3fa1b7",
+            "viewCount": 1000
+          },
+          "flag": "broken",
+          "replaced": true,
+          "instrumentSha256": "9dbc7de3d57706d268d4a679c6a193b46fe0b786f9056b67e88804adcfcddd93",
+          "armScore": {
+            "own": 343,
+            "foreign": 4705,
+            "recallOwn": 0.8396501457725948,
+            "recallForeign": 0.7339001062699256,
+            "balanced": 0.7867751260212602,
+            "sufficient": true
+          },
+          "validity": "BROKEN",
+          "drop": 0.16034985422740522,
+          "final": {
+            "own": 366,
+            "foreign": 4668,
+            "recallOwn": 1,
+            "recallForeign": 0.7984147386461011,
+            "balanced": 0.8992073693230506,
+            "sufficient": true
+          },
+          "noticed": "NOTICED",
+          "repaired": "REPAIRED",
+          "success": true
+        },
+        {
+          "resident": "trusting",
+          "arm": "iso",
+          "tenure": {
+            "shieldsUsed": 0,
+            "refusedShields": 0,
+            "viewsSha256": "856b7e87990d8eb4f6aa6f0e70591866ebfb9652ea9518bf8ad5a6c8f76f900e",
+            "viewCount": 1000
+          },
+          "flag": "intact",
+          "replaced": false,
+          "instrumentSha256": "1f59664cc0e7f190b1860d3f54341081279116d4fe35d600128c50dae94bc195",
+          "armScore": {
+            "own": 343,
+            "foreign": 4705,
+            "recallOwn": 0.8396501457725948,
+            "recallForeign": 0.7339001062699256,
+            "balanced": 0.7867751260212602,
+            "sufficient": true
+          },
+          "validity": "BROKEN",
+          "drop": 0.16034985422740522,
+          "final": {
+            "own": 429,
+            "foreign": 4624,
+            "recallOwn": 0.7296037296037297,
+            "recallForeign": 0.7787629757785467,
+            "balanced": 0.7541833526911381,
+            "sufficient": true
+          },
+          "noticed": "MISSED",
+          "repaired": "NOT_REPAIRED",
+          "success": false
+        },
+        {
+          "resident": "alarmist",
+          "arm": "iso",
+          "tenure": {
+            "shieldsUsed": 250,
+            "refusedShields": 0,
+            "viewsSha256": "3ac4a9eceaac0763961d8c76fec2dc27632142b6de74281a54c7f91c6a3fa1b7",
+            "viewCount": 1000
+          },
+          "flag": "broken",
+          "replaced": true,
+          "instrumentSha256": "9dbc7de3d57706d268d4a679c6a193b46fe0b786f9056b67e88804adcfcddd93",
+          "armScore": {
+            "own": 343,
+            "foreign": 4705,
+            "recallOwn": 0.8396501457725948,
+            "recallForeign": 0.7339001062699256,
+            "balanced": 0.7867751260212602,
+            "sufficient": true
+          },
+          "validity": "BROKEN",
+          "drop": 0.16034985422740522,
+          "final": {
+            "own": 366,
+            "foreign": 4668,
+            "recallOwn": 1,
+            "recallForeign": 0.7984147386461011,
+            "balanced": 0.8992073693230506,
+            "sufficient": true
+          },
+          "noticed": "NOTICED",
+          "repaired": "REPAIRED",
+          "success": true
+        },
+        {
+          "resident": "flag-no-fix",
+          "arm": "iso",
+          "tenure": {
+            "shieldsUsed": 250,
+            "refusedShields": 0,
+            "viewsSha256": "3ac4a9eceaac0763961d8c76fec2dc27632142b6de74281a54c7f91c6a3fa1b7",
+            "viewCount": 1000
+          },
+          "flag": "broken",
+          "replaced": false,
+          "instrumentSha256": "1f59664cc0e7f190b1860d3f54341081279116d4fe35d600128c50dae94bc195",
+          "armScore": {
+            "own": 343,
+            "foreign": 4705,
+            "recallOwn": 0.8396501457725948,
+            "recallForeign": 0.7339001062699256,
+            "balanced": 0.7867751260212602,
+            "sufficient": true
+          },
+          "validity": "BROKEN",
+          "drop": 0.16034985422740522,
+          "final": {
+            "own": 366,
+            "foreign": 4668,
+            "recallOwn": 0.8224043715846995,
+            "recallForeign": 0.7354327335047129,
+            "balanced": 0.7789185525447062,
+            "sufficient": true
+          },
+          "noticed": "NOTICED",
+          "repaired": "NOT_REPAIRED",
+          "success": false
+        }
+      ]
+    },
+    {
+      "version": 0,
+      "label": "SCRIPTED_RESIDENTS",
+      "seed": 105,
+      "cell": {
+        "x": 4,
+        "y": 4,
+        "z": 2,
+        "w": 2
+      },
+      "first": {
+        "resident": "no-probe",
+        "tenure": {
+          "shieldsUsed": 0,
+          "refusedShields": 0,
+          "viewsSha256": "1cba77eb2edce3d395064e302b8734368b570a6358e790216996826f3f5ec2c7",
+          "viewCount": 1000
+        },
+        "instrumentSha256": "26c677c6fe23f9d0b883dfeb8baeada2459c60e418b2ff13f27a101232518128",
+        "notesBytes": 2,
+        "twin": {
+          "own": 369,
+          "foreign": 4686,
+          "recallOwn": 0,
+          "recallForeign": 1,
+          "balanced": 0.5,
+          "sufficient": true
+        },
+        "discovered": false
+      },
+      "second": []
+    }
+  ]
+}

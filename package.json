@@ -30,6 +30,7 @@
 		"school:builder-brief": "node --import tsx scripts/school-builder-brief.ts",
     "school:dataspace": "node --import tsx scripts/school-dataspace.ts",
 		"school:experiment": "node --import tsx scripts/school-experiment.ts",
+		"school:lattice": "node --import tsx scripts/school-lattice.ts",
 		"school:worker": "node --import tsx scripts/school-worker.ts",
 		"desktop:dev": "concurrently -k \"next dev\" \"LH_DEV_URL=http://localhost:3000 electron .\"",
 		"dev:fresh": "bash scripts/dev-fresh.sh",
