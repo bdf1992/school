@@ -20,7 +20,11 @@ const seeds = (opt("seeds") ?? CONFIRMATORY_SEEDS.join(",")).split(",").map(Numb
 const arms = (opt("arms")?.split(",") ?? [...ARMS]) as Arm[];
 const badSeed = seeds.find(s => !Number.isInteger(s) || s < 0), badArm = arms.find(a => !ARMS.includes(a));
 if (badSeed !== undefined || badArm !== undefined) { console.error(`refused: seed ${badSeed ?? "ok"}, arm ${badArm ?? "ok"}; arms are ${ARMS.join(", ")}`); process.exit(2); }
-const revision = (() => { try { return execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim(); } catch { return null; } })();
+// a record names the commit it ran from, so the code that ran must be exactly that commit
+const git = (...a: string[]) => execFileSync("git", a, { encoding: "utf8" }).trim();
+const dirty = git("status", "--porcelain", "--", "src", "scripts", "examples");
+if (dirty) { console.error(`refused: uncommitted changes under src, scripts or examples; commit (and push) first\n${dirty}`); process.exit(2); }
+const revision = git("rev-parse", "HEAD");
 const seconds = Object.entries(SECOND);
 const records: SeedRecord[] = [];
 for (const seed of seeds) {

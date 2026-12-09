@@ -18,7 +18,8 @@
       "shields": 250,
       "notesMaxBytes": 4096
     },
-    "codeRevision": "791ebebe191556b244547ede3b796331559cf6ad"
+    "codeRevision": "64e423477f312940e6de0418c47745d23290950b",
+    "codeRevisionNote": "Run from local commit 791ebeb (not pushed); its src/, scripts/ and examples/ are byte-identical to this commit's (git diff 791ebeb 64e4234 -- src scripts examples is empty). Field corrected by hand after the run."
   },
   "seeds": [
     101,

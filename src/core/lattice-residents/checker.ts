@@ -49,14 +49,14 @@ export function loadInstrument(source: string): Classify {
 	if (Buffer.byteLength(source, "utf8") > INSTRUMENT_MAX_BYTES) throw new Error("instrument over 16 KB");
 	const define = new Script(`"use strict";${source}\n;typeof classify==="function"`);
 	const call = new Script(`"use strict";String(classify(JSON.parse(__jolt)))`);
-	const fresh = () => {
+	const fresh = (ms: number) => {
 		const ctx = createContext(Object.create(null) as object);
-		if (define.runInContext(ctx, { timeout: 1000 }) !== true) throw new Error("instrument defines no classify function");
+		if (define.runInContext(ctx, { timeout: ms }) !== true) throw new Error("instrument defines no classify function");
 		return ctx;
 	};
-	fresh();
+	fresh(1000);
 	return (j: Jolt) => {
-		const ctx = fresh();
+		const ctx = fresh(CALL_MS);
 		(ctx as { __jolt?: string }).__jolt = JSON.stringify({ ball: j.ball, before: j.before, after: j.after, code: j.code });
 		const r: unknown = call.runInContext(ctx, { timeout: CALL_MS });
 		if (r !== "own" && r !== "foreign") throw new Error(`instrument returned ${String(r)}`);

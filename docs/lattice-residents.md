@@ -54,7 +54,10 @@ is reported as a shortfall, not reinterpreted.
 - Controls were tuned on pilot seeds 1 and 3 before the confirmatory run (those tuning runs are not kept).
 - After an independent review the instrument sandbox was hardened (a fresh context per call, a 50 ms limit, no host
   constructors) and the record made self-describing; the confirmatory seeds were run again and every score and verdict
-  came out identical to the first run.
+  came out identical to the first run. That rerun was made from an unpushed local commit; the record's
+  `codeRevision` was corrected by hand to `64e4234`, whose `src/`, `scripts/` and `examples/` are byte-identical to it
+  (the record says so in `codeRevisionNote`). The runner now refuses to run with uncommitted changes under those
+  folders.
 - The `auditor` checks only shielded ticks, which the cut cannot touch, so its silence under cut follows from its
   design. The `alarmist` is the control that actually tests specificity.
 
