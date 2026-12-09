@@ -12,9 +12,9 @@ export const CORE_SHA256 = "a8fbb14d656b64087a1e9ae3426960f6b48450819e70c0685b13
 
 /** Each hook inserts text right after an anchor that occurs exactly once in the archived core. */
 const HOOKS: ReadonlyArray<readonly [anchor: string, insert: string]> = [
-	// arrivals into the blocked cell, and every arrival along the cut axis, deliver nothing
+	// arrivals into the blocked cell, and every arrival along the cut axis, deliver nothing (and leave the in-flight count)
 	["for(let r=outStart[f],re=outStart[f+1];r<re;r++){const to=outTo[r],b=to*K+code-1,up=VY[b]>=0;",
-		"if(to===W.blockCell||outAxis[r]===W.cutAxis)continue;"],
+		"if(to===W.blockCell||outAxis[r]===W.cutAxis){W.inflight--;continue;}"],
 	// the watched cell's code this tick (0 = no emission); the cell knows what it emitted
 	["if(W.held){let s=0;for(let i=0;i<K;i++)if(VY[o+i]>=0)s^=i+1;", "if(c===W.watchCell)W.watchCode=s;"],
 	// defaults, the geometry change and whole-world snapshot/restore
@@ -24,7 +24,7 @@ const HOOKS: ReadonlyArray<readonly [anchor: string, insert: string]> = [
 		"W.shapeOf=function(c){return[SB[SHC[c]],SA[SHC[c]]];};",
 		"const SNAPA=()=>[PX,PY,VX,VY,EPS,NH,M,LAST,T0,CLKN,CLKB,CST,CNUN,CNUB,CHOP,CORG,SHC,LEVC,BN,W.momentN,...E_FROM,...E_CODE,...E_NUN,...E_NUB,...E_HOP,...E_ORG];",
 		"const SNAPS=['ticks','nudges','arrived','inflight','blockCell','cutAxis','watchCell','watchCode'];",
-		"W.snapshot=function(){return{a:SNAPA().map(x=>x.slice()),s:SNAPS.map(k=>W[k])};};",
+		"W.snapshot=function(){if(W.Q||W.light||W.cellN||W.heat||W.lastCode)throw new Error('snapshot does not cover charge, light, cellN, heat or lastCode; leave them off');return{a:SNAPA().map(x=>x.slice()),s:SNAPS.map(k=>W[k])};};",
 		"W.restore=function(q){SNAPA().forEach((x,i)=>x.set(q.a[i]));SNAPS.forEach((k,i)=>{W[k]=q.s[i];});};",
 	].join("")],
 ];
@@ -77,7 +77,7 @@ export function makeVerbatimWorld(cfg: LatticeConfig): LatticeWorld { return (ve
 export type Ball = [px: number, py: number, vx: number, vy: number];
 export function cellBalls(W: LatticeWorld, c: number): Ball[] {
 	const out: Ball[] = [];
-	for (let i = 0; i < W.K; i++) { const b = c * W.K + i; out.push([W.PX[b], W.PY[b], W.VX[b], W.VY[b]]); }
+	for (let i = 0; i < W.K; i++) { const b = c * W.K + i; out.push([W.PX[b]!, W.PY[b]!, W.VX[b]!, W.VY[b]!]); }
 	return out;
 }
 

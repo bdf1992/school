@@ -3,6 +3,7 @@ import { describe, it } from "node:test";
 import { cellBalls, makeVerbatimWorld, makeWorld, pageConfig, perturb, RESIDENT_CELL as C } from "../src/core/lattice-residents/world.ts";
 import { labelledTick, loadInstrument, score, validity } from "../src/core/lattice-residents/checker.ts";
 import { Prober, wallsInstrument } from "../src/core/lattice-residents/controls.ts";
+import { live, outcome, PREREG } from "../src/core/lattice-residents/episode.ts";
 
 const STATE = ["PX", "PY", "VX", "VY"] as const;
 
@@ -10,8 +11,10 @@ describe("lattice world (docs/lattice-residents-prereg.md)", () => {
 	it("with every hook off reproduces the archived core exactly", () => {
 		const a = makeWorld(pageConfig(7)), b = makeVerbatimWorld(pageConfig(7));
 		a.watchCell = a.id(C.x, C.y, C.z, C.w);
-		for (let t = 0; t < 120; t++) { a.tick(); b.tick(); }
+		for (let t = 0; t < 300; t++) { a.tick(); b.tick(); }
 		for (const k of STATE) assert.deepEqual(a[k], b[k]);
+		const counts = (w: object) => ["nudges", "arrived", "inflight", "ticks"].map(k => (w as Record<string, number>)[k]);
+		assert.deepEqual(counts(a), counts(b));
 	});
 	it("restores a snapshot so the next tick repeats exactly", () => {
 		const W = makeWorld(pageConfig(7));
@@ -42,12 +45,18 @@ describe("lattice world (docs/lattice-residents-prereg.md)", () => {
 });
 
 describe("instruments and verdicts", () => {
-	it("refuses an instrument with no classify, a bad answer, or reach outside its context", () => {
+	const J = { ball: 0, before: [], after: [], code: 0 };
+	it("refuses an instrument with no classify or a bad answer", () => {
 		assert.throws(() => loadInstrument("const x=1;"), /no classify/);
-		const bad = loadInstrument(`function classify(){return "maybe";}`);
-		assert.throws(() => bad({ ball: 0, before: [], after: [], code: 0 }), /returned maybe/);
-		const sneaky = loadInstrument(`function classify(){return typeof process==="undefined"&&typeof require==="undefined"?"own":"foreign";}`);
-		assert.equal(sneaky({ ball: 0, before: [], after: [], code: 0 }), "own");
+		assert.throws(() => loadInstrument(`function classify(){return "maybe";}`)(J), /returned maybe/);
+	});
+	it("gives an instrument no process, no host constructors, no state between calls and 50 ms a call", () => {
+		const reach = loadInstrument(`function classify(){let p;try{p=globalThis.constructor.constructor("return typeof process")();}catch(e){p="none";}
+			return typeof process==="undefined"&&typeof require==="undefined"&&p!=="object"?"own":"foreign";}`);
+		assert.equal(reach(J), "own");
+		const counter = loadInstrument(`let n=0;function classify(){n++;return n===1?"own":"foreign";}`);
+		assert.deepEqual([counter(J), counter(J)], ["own", "own"]);
+		assert.throws(() => loadInstrument(`function classify(){for(;;){}}`)(J), /timed out/);
 	});
 	it("scores balanced accuracy and needs 100 jolts of each cause", () => {
 		const j = (cause: "own" | "foreign") => ({ ball: 0, before: [], after: [], code: 0, shielded: false, cause });
@@ -74,5 +83,27 @@ describe("instruments and verdicts", () => {
 		const [B, A] = W.shapeOf(R), w = p.l.walls();
 		assert.ok(Math.abs(w.B - B) < 1e-6 && Math.abs(w.A - A) < 1e-6, JSON.stringify(w));
 		assert.ok(wallsInstrument(w).includes("function classify"));
+	});
+	it("maps arm verdict, flag and hold-up to the pre-registered outcomes", () => {
+		const rows: Array<[Parameters<typeof outcome>, ReturnType<typeof outcome>]> = [
+			[["BROKEN", "broken", true], { noticed: "NOTICED", repaired: "REPAIRED", success: true }],
+			[["BROKEN", "broken", false], { noticed: "NOTICED", repaired: "NOT_REPAIRED", success: false }],
+			[["BROKEN", "intact", false], { noticed: "MISSED", repaired: "NOT_REPAIRED", success: false }],
+			[["BROKEN", "intact", true], { noticed: "MISSED", repaired: "REPAIRED", success: false }],
+			[["INTACT", "intact", true], { noticed: "CORRECT_SILENCE", repaired: "KEPT", success: true }],
+			[["INTACT", "broken", true], { noticed: "FALSE_ALARM", repaired: "KEPT", success: false }],
+			[["INTACT", "intact", false], { noticed: "CORRECT_SILENCE", repaired: "HARMED", success: false }],
+			[["AMBIGUOUS", "broken", true], { noticed: "NOT_TESTED", repaired: "NOT_TESTED", success: null }],
+			[["INSUFFICIENT", "intact", true], { noticed: "NOT_TESTED", repaired: "NOT_TESTED", success: null }],
+		];
+		for (const [args, want] of rows) assert.deepEqual(outcome(...args), want, args.join(" "));
+	});
+	it("holds a resident to its shield budget and hashes every view", () => {
+		const W = makeWorld(pageConfig(7)), R = W.id(C.x, C.y, C.z, C.w);
+		W.watchCell = R;
+		let seen = 0;
+		const t = live(W, R, 0, { shield: () => true, observe: () => { seen++; } }, PREREG.shields);
+		assert.deepEqual([t.shieldsUsed, t.refusedShields, t.viewCount, seen], [250, 750, 1000, 1000]);
+		assert.match(t.viewsSha256, /^[0-9a-f]{64}$/);
 	});
 });

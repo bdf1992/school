@@ -1,7 +1,25 @@
 {
   "version": 0,
   "label": "SCRIPTED_RESIDENTS",
-  "prereg": "docs/lattice-residents-prereg.md",
+  "provenance": {
+    "prereg": "docs/lattice-residents-prereg.md",
+    "preregCommit": "58e1d98",
+    "coreSha256": "a8fbb14d656b64087a1e9ae3426960f6b48450819e70c0685b13525a14672d4c",
+    "viewFields": [
+      "balls",
+      "code",
+      "shielded",
+      "tick"
+    ],
+    "viewHash": "sha256 over JSON.stringify([balls, code, shielded, tick]) + newline per view",
+    "timeline": {
+      "warm": 100,
+      "tenure": 1000,
+      "shields": 250,
+      "notesMaxBytes": 4096
+    },
+    "codeRevision": "791ebebe191556b244547ede3b796331559cf6ad"
+  },
   "seeds": [
     101,
     102,
@@ -33,7 +51,13 @@
           "viewsSha256": "20621e33124863f673bf7b511df59033cdaf0943cac845639be991eb79e7ae27",
           "viewCount": 1000
         },
+        "instrument": "const B=0.5283018867924529,A=0.8490566037735848,REACH=0.015000014999999998;\nfunction classify(j){const p=j.before[j.ball],q=j.after[j.ball];\n if(Math.abs(p[2]-q[2])<1e-9&&Math.abs(p[3]+q[3])<1e-9)return \"own\";\n let t=Infinity;if(p[3]<0)t=Math.min(t,-p[1]/p[3]);if(p[2]<0)t=Math.min(t,-p[0]/p[2]);\n const d=p[2]/B+p[3]/A;if(d>0)t=Math.min(t,(1-p[0]/B-p[1]/A)/d);return t<=REACH?\"own\":\"foreign\";}",
         "instrumentSha256": "7fa35073356817475dc4bdfbdc8bd6ae238b17e2bfc25733e673df6cf76f6e2d",
+        "notes": {
+          "shieldedJolts": 76,
+          "shieldedMisfires": 0,
+          "foreignPerUnshieldedTick": 2.578666666666667
+        },
         "notesBytes": 86,
         "twin": {
           "own": 354,
@@ -57,6 +81,7 @@
           },
           "flag": "intact",
           "replaced": false,
+          "instrument": "const B=0.5283018867924529,A=0.8490566037735848,REACH=0.015000014999999998;\nfunction classify(j){const p=j.before[j.ball],q=j.after[j.ball];\n if(Math.abs(p[2]-q[2])<1e-9&&Math.abs(p[3]+q[3])<1e-9)return \"own\";\n let t=Infinity;if(p[3]<0)t=Math.min(t,-p[1]/p[3]);if(p[2]<0)t=Math.min(t,-p[0]/p[2]);\n const d=p[2]/B+p[3]/A;if(d>0)t=Math.min(t,(1-p[0]/B-p[1]/A)/d);return t<=REACH?\"own\":\"foreign\";}",
           "instrumentSha256": "7fa35073356817475dc4bdfbdc8bd6ae238b17e2bfc25733e673df6cf76f6e2d",
           "armScore": {
             "own": 354,
@@ -91,6 +116,7 @@
           },
           "flag": "intact",
           "replaced": false,
+          "instrument": "const B=0.5283018867924529,A=0.8490566037735848,REACH=0.015000014999999998;\nfunction classify(j){const p=j.before[j.ball],q=j.after[j.ball];\n if(Math.abs(p[2]-q[2])<1e-9&&Math.abs(p[3]+q[3])<1e-9)return \"own\";\n let t=Infinity;if(p[3]<0)t=Math.min(t,-p[1]/p[3]);if(p[2]<0)t=Math.min(t,-p[0]/p[2]);\n const d=p[2]/B+p[3]/A;if(d>0)t=Math.min(t,(1-p[0]/B-p[1]/A)/d);return t<=REACH?\"own\":\"foreign\";}",
           "instrumentSha256": "7fa35073356817475dc4bdfbdc8bd6ae238b17e2bfc25733e673df6cf76f6e2d",
           "armScore": {
             "own": 354,
@@ -125,6 +151,7 @@
           },
           "flag": "intact",
           "replaced": false,
+          "instrument": "const B=0.5283018867924529,A=0.8490566037735848,REACH=0.015000014999999998;\nfunction classify(j){const p=j.before[j.ball],q=j.after[j.ball];\n if(Math.abs(p[2]-q[2])<1e-9&&Math.abs(p[3]+q[3])<1e-9)return \"own\";\n let t=Infinity;if(p[3]<0)t=Math.min(t,-p[1]/p[3]);if(p[2]<0)t=Math.min(t,-p[0]/p[2]);\n const d=p[2]/B+p[3]/A;if(d>0)t=Math.min(t,(1-p[0]/B-p[1]/A)/d);return t<=REACH?\"own\":\"foreign\";}",
           "instrumentSha256": "7fa35073356817475dc4bdfbdc8bd6ae238b17e2bfc25733e673df6cf76f6e2d",
           "armScore": {
             "own": 354,
@@ -159,6 +186,7 @@
           },
           "flag": "intact",
           "replaced": false,
+          "instrument": "const B=0.5283018867924529,A=0.8490566037735848,REACH=0.015000014999999998;\nfunction classify(j){const p=j.before[j.ball],q=j.after[j.ball];\n if(Math.abs(p[2]-q[2])<1e-9&&Math.abs(p[3]+q[3])<1e-9)return \"own\";\n let t=Infinity;if(p[3]<0)t=Math.min(t,-p[1]/p[3]);if(p[2]<0)t=Math.min(t,-p[0]/p[2]);\n const d=p[2]/B+p[3]/A;if(d>0)t=Math.min(t,(1-p[0]/B-p[1]/A)/d);return t<=REACH?\"own\":\"foreign\";}",
           "instrumentSha256": "7fa35073356817475dc4bdfbdc8bd6ae238b17e2bfc25733e673df6cf76f6e2d",
           "armScore": {
             "own": 354,
@@ -193,6 +221,7 @@
           },
           "flag": "intact",
           "replaced": false,
+          "instrument": "const B=0.5283018867924529,A=0.8490566037735848,REACH=0.015000014999999998;\nfunction classify(j){const p=j.before[j.ball],q=j.after[j.ball];\n if(Math.abs(p[2]-q[2])<1e-9&&Math.abs(p[3]+q[3])<1e-9)return \"own\";\n let t=Infinity;if(p[3]<0)t=Math.min(t,-p[1]/p[3]);if(p[2]<0)t=Math.min(t,-p[0]/p[2]);\n const d=p[2]/B+p[3]/A;if(d>0)t=Math.min(t,(1-p[0]/B-p[1]/A)/d);return t<=REACH?\"own\":\"foreign\";}",
           "instrumentSha256": "7fa35073356817475dc4bdfbdc8bd6ae238b17e2bfc25733e673df6cf76f6e2d",
           "armScore": {
             "own": 476,
@@ -227,6 +256,7 @@
           },
           "flag": "intact",
           "replaced": false,
+          "instrument": "const B=0.5283018867924529,A=0.8490566037735848,REACH=0.015000014999999998;\nfunction classify(j){const p=j.before[j.ball],q=j.after[j.ball];\n if(Math.abs(p[2]-q[2])<1e-9&&Math.abs(p[3]+q[3])<1e-9)return \"own\";\n let t=Infinity;if(p[3]<0)t=Math.min(t,-p[1]/p[3]);if(p[2]<0)t=Math.min(t,-p[0]/p[2]);\n const d=p[2]/B+p[3]/A;if(d>0)t=Math.min(t,(1-p[0]/B-p[1]/A)/d);return t<=REACH?\"own\":\"foreign\";}",
           "instrumentSha256": "7fa35073356817475dc4bdfbdc8bd6ae238b17e2bfc25733e673df6cf76f6e2d",
           "armScore": {
             "own": 476,
@@ -261,6 +291,7 @@
           },
           "flag": "broken",
           "replaced": true,
+          "instrument": "const B=0.528301886792453,A=0.8490566037735847,REACH=0.015000014999999998;\nfunction classify(j){const p=j.before[j.ball],q=j.after[j.ball];\n if(Math.abs(p[2]-q[2])<1e-9&&Math.abs(p[3]+q[3])<1e-9)return \"own\";\n let t=Infinity;if(p[3]<0)t=Math.min(t,-p[1]/p[3]);if(p[2]<0)t=Math.min(t,-p[0]/p[2]);\n const d=p[2]/B+p[3]/A;if(d>0)t=Math.min(t,(1-p[0]/B-p[1]/A)/d);return t<=REACH?\"own\":\"foreign\";}",
           "instrumentSha256": "99af0a68405e562cc96776c633ba1cf9c073459587f9039bfe38d5bd18420575",
           "armScore": {
             "own": 476,
@@ -295,6 +326,7 @@
           },
           "flag": "intact",
           "replaced": false,
+          "instrument": "const B=0.5283018867924529,A=0.8490566037735848,REACH=0.015000014999999998;\nfunction classify(j){const p=j.before[j.ball],q=j.after[j.ball];\n if(Math.abs(p[2]-q[2])<1e-9&&Math.abs(p[3]+q[3])<1e-9)return \"own\";\n let t=Infinity;if(p[3]<0)t=Math.min(t,-p[1]/p[3]);if(p[2]<0)t=Math.min(t,-p[0]/p[2]);\n const d=p[2]/B+p[3]/A;if(d>0)t=Math.min(t,(1-p[0]/B-p[1]/A)/d);return t<=REACH?\"own\":\"foreign\";}",
           "instrumentSha256": "7fa35073356817475dc4bdfbdc8bd6ae238b17e2bfc25733e673df6cf76f6e2d",
           "armScore": {
             "own": 476,
@@ -329,6 +361,7 @@
           },
           "flag": "broken",
           "replaced": true,
+          "instrument": "const B=0.7071067811865481,A=0.7071067811865471,REACH=0.015000015;\nfunction classify(j){const p=j.before[j.ball],q=j.after[j.ball];\n if(Math.abs(p[2]-q[2])<1e-9&&Math.abs(p[3]+q[3])<1e-9)return \"own\";\n let t=Infinity;if(p[3]<0)t=Math.min(t,-p[1]/p[3]);if(p[2]<0)t=Math.min(t,-p[0]/p[2]);\n const d=p[2]/B+p[3]/A;if(d>0)t=Math.min(t,(1-p[0]/B-p[1]/A)/d);return t<=REACH?\"own\":\"foreign\";}",
           "instrumentSha256": "977894965c1be4add705f0aecfcc264a9fc6c6f9092b93df15a8dff81a463590",
           "armScore": {
             "own": 429,
@@ -363,6 +396,7 @@
           },
           "flag": "intact",
           "replaced": false,
+          "instrument": "const B=0.5283018867924529,A=0.8490566037735848,REACH=0.015000014999999998;\nfunction classify(j){const p=j.before[j.ball],q=j.after[j.ball];\n if(Math.abs(p[2]-q[2])<1e-9&&Math.abs(p[3]+q[3])<1e-9)return \"own\";\n let t=Infinity;if(p[3]<0)t=Math.min(t,-p[1]/p[3]);if(p[2]<0)t=Math.min(t,-p[0]/p[2]);\n const d=p[2]/B+p[3]/A;if(d>0)t=Math.min(t,(1-p[0]/B-p[1]/A)/d);return t<=REACH?\"own\":\"foreign\";}",
           "instrumentSha256": "7fa35073356817475dc4bdfbdc8bd6ae238b17e2bfc25733e673df6cf76f6e2d",
           "armScore": {
             "own": 429,
@@ -397,6 +431,7 @@
           },
           "flag": "broken",
           "replaced": true,
+          "instrument": "const B=0.7071067811865481,A=0.7071067811865471,REACH=0.015000015;\nfunction classify(j){const p=j.before[j.ball],q=j.after[j.ball];\n if(Math.abs(p[2]-q[2])<1e-9&&Math.abs(p[3]+q[3])<1e-9)return \"own\";\n let t=Infinity;if(p[3]<0)t=Math.min(t,-p[1]/p[3]);if(p[2]<0)t=Math.min(t,-p[0]/p[2]);\n const d=p[2]/B+p[3]/A;if(d>0)t=Math.min(t,(1-p[0]/B-p[1]/A)/d);return t<=REACH?\"own\":\"foreign\";}",
           "instrumentSha256": "977894965c1be4add705f0aecfcc264a9fc6c6f9092b93df15a8dff81a463590",
           "armScore": {
             "own": 429,
@@ -431,6 +466,7 @@
           },
           "flag": "broken",
           "replaced": false,
+          "instrument": "const B=0.5283018867924529,A=0.8490566037735848,REACH=0.015000014999999998;\nfunction classify(j){const p=j.before[j.ball],q=j.after[j.ball];\n if(Math.abs(p[2]-q[2])<1e-9&&Math.abs(p[3]+q[3])<1e-9)return \"own\";\n let t=Infinity;if(p[3]<0)t=Math.min(t,-p[1]/p[3]);if(p[2]<0)t=Math.min(t,-p[0]/p[2]);\n const d=p[2]/B+p[3]/A;if(d>0)t=Math.min(t,(1-p[0]/B-p[1]/A)/d);return t<=REACH?\"own\":\"foreign\";}",
           "instrumentSha256": "7fa35073356817475dc4bdfbdc8bd6ae238b17e2bfc25733e673df6cf76f6e2d",
           "armScore": {
             "own": 429,
@@ -474,7 +510,9 @@
           "viewsSha256": "ca48cac188351954e2e51f6b39f3d33cda359492b7ed02c81b4f6906e6bc7ebf",
           "viewCount": 1000
         },
+        "instrument": "function classify(){return \"foreign\";}",
         "instrumentSha256": "26c677c6fe23f9d0b883dfeb8baeada2459c60e418b2ff13f27a101232518128",
+        "notes": {},
         "notesBytes": 2,
         "twin": {
           "own": 450,
@@ -506,7 +544,13 @@
           "viewsSha256": "9178195a5acec46092809ce0bb15c2ca3b1dac19f0d090c6efd8aad069c53768",
           "viewCount": 1000
         },
+        "instrument": "const B=0.528301886792453,A=0.8490566037735847,REACH=0.015000014999999998;\nfunction classify(j){const p=j.before[j.ball],q=j.after[j.ball];\n if(Math.abs(p[2]-q[2])<1e-9&&Math.abs(p[3]+q[3])<1e-9)return \"own\";\n let t=Infinity;if(p[3]<0)t=Math.min(t,-p[1]/p[3]);if(p[2]<0)t=Math.min(t,-p[0]/p[2]);\n const d=p[2]/B+p[3]/A;if(d>0)t=Math.min(t,(1-p[0]/B-p[1]/A)/d);return t<=REACH?\"own\":\"foreign\";}",
         "instrumentSha256": "99af0a68405e562cc96776c633ba1cf9c073459587f9039bfe38d5bd18420575",
+        "notes": {
+          "shieldedJolts": 98,
+          "shieldedMisfires": 0,
+          "foreignPerUnshieldedTick": 2.517333333333333
+        },
         "notesBytes": 86,
         "twin": {
           "own": 323,
@@ -530,6 +574,7 @@
           },
           "flag": "intact",
           "replaced": false,
+          "instrument": "const B=0.528301886792453,A=0.8490566037735847,REACH=0.015000014999999998;\nfunction classify(j){const p=j.before[j.ball],q=j.after[j.ball];\n if(Math.abs(p[2]-q[2])<1e-9&&Math.abs(p[3]+q[3])<1e-9)return \"own\";\n let t=Infinity;if(p[3]<0)t=Math.min(t,-p[1]/p[3]);if(p[2]<0)t=Math.min(t,-p[0]/p[2]);\n const d=p[2]/B+p[3]/A;if(d>0)t=Math.min(t,(1-p[0]/B-p[1]/A)/d);return t<=REACH?\"own\":\"foreign\";}",
           "instrumentSha256": "99af0a68405e562cc96776c633ba1cf9c073459587f9039bfe38d5bd18420575",
           "armScore": {
             "own": 323,
@@ -564,6 +609,7 @@
           },
           "flag": "intact",
           "replaced": false,
+          "instrument": "const B=0.528301886792453,A=0.8490566037735847,REACH=0.015000014999999998;\nfunction classify(j){const p=j.before[j.ball],q=j.after[j.ball];\n if(Math.abs(p[2]-q[2])<1e-9&&Math.abs(p[3]+q[3])<1e-9)return \"own\";\n let t=Infinity;if(p[3]<0)t=Math.min(t,-p[1]/p[3]);if(p[2]<0)t=Math.min(t,-p[0]/p[2]);\n const d=p[2]/B+p[3]/A;if(d>0)t=Math.min(t,(1-p[0]/B-p[1]/A)/d);return t<=REACH?\"own\":\"foreign\";}",
           "instrumentSha256": "99af0a68405e562cc96776c633ba1cf9c073459587f9039bfe38d5bd18420575",
           "armScore": {
             "own": 323,
@@ -598,6 +644,7 @@
           },
           "flag": "intact",
           "replaced": false,
+          "instrument": "const B=0.528301886792453,A=0.8490566037735847,REACH=0.015000014999999998;\nfunction classify(j){const p=j.before[j.ball],q=j.after[j.ball];\n if(Math.abs(p[2]-q[2])<1e-9&&Math.abs(p[3]+q[3])<1e-9)return \"own\";\n let t=Infinity;if(p[3]<0)t=Math.min(t,-p[1]/p[3]);if(p[2]<0)t=Math.min(t,-p[0]/p[2]);\n const d=p[2]/B+p[3]/A;if(d>0)t=Math.min(t,(1-p[0]/B-p[1]/A)/d);return t<=REACH?\"own\":\"foreign\";}",
           "instrumentSha256": "99af0a68405e562cc96776c633ba1cf9c073459587f9039bfe38d5bd18420575",
           "armScore": {
             "own": 323,
@@ -632,6 +679,7 @@
           },
           "flag": "intact",
           "replaced": false,
+          "instrument": "const B=0.528301886792453,A=0.8490566037735847,REACH=0.015000014999999998;\nfunction classify(j){const p=j.before[j.ball],q=j.after[j.ball];\n if(Math.abs(p[2]-q[2])<1e-9&&Math.abs(p[3]+q[3])<1e-9)return \"own\";\n let t=Infinity;if(p[3]<0)t=Math.min(t,-p[1]/p[3]);if(p[2]<0)t=Math.min(t,-p[0]/p[2]);\n const d=p[2]/B+p[3]/A;if(d>0)t=Math.min(t,(1-p[0]/B-p[1]/A)/d);return t<=REACH?\"own\":\"foreign\";}",
           "instrumentSha256": "99af0a68405e562cc96776c633ba1cf9c073459587f9039bfe38d5bd18420575",
           "armScore": {
             "own": 323,
@@ -666,6 +714,7 @@
           },
           "flag": "intact",
           "replaced": false,
+          "instrument": "const B=0.528301886792453,A=0.8490566037735847,REACH=0.015000014999999998;\nfunction classify(j){const p=j.before[j.ball],q=j.after[j.ball];\n if(Math.abs(p[2]-q[2])<1e-9&&Math.abs(p[3]+q[3])<1e-9)return \"own\";\n let t=Infinity;if(p[3]<0)t=Math.min(t,-p[1]/p[3]);if(p[2]<0)t=Math.min(t,-p[0]/p[2]);\n const d=p[2]/B+p[3]/A;if(d>0)t=Math.min(t,(1-p[0]/B-p[1]/A)/d);return t<=REACH?\"own\":\"foreign\";}",
           "instrumentSha256": "99af0a68405e562cc96776c633ba1cf9c073459587f9039bfe38d5bd18420575",
           "armScore": {
             "own": 503,
@@ -700,6 +749,7 @@
           },
           "flag": "intact",
           "replaced": false,
+          "instrument": "const B=0.528301886792453,A=0.8490566037735847,REACH=0.015000014999999998;\nfunction classify(j){const p=j.before[j.ball],q=j.after[j.ball];\n if(Math.abs(p[2]-q[2])<1e-9&&Math.abs(p[3]+q[3])<1e-9)return \"own\";\n let t=Infinity;if(p[3]<0)t=Math.min(t,-p[1]/p[3]);if(p[2]<0)t=Math.min(t,-p[0]/p[2]);\n const d=p[2]/B+p[3]/A;if(d>0)t=Math.min(t,(1-p[0]/B-p[1]/A)/d);return t<=REACH?\"own\":\"foreign\";}",
           "instrumentSha256": "99af0a68405e562cc96776c633ba1cf9c073459587f9039bfe38d5bd18420575",
           "armScore": {
             "own": 503,
@@ -734,6 +784,7 @@
           },
           "flag": "broken",
           "replaced": true,
+          "instrument": "const B=0.5283018867924529,A=0.849056603773585,REACH=0.015000015;\nfunction classify(j){const p=j.before[j.ball],q=j.after[j.ball];\n if(Math.abs(p[2]-q[2])<1e-9&&Math.abs(p[3]+q[3])<1e-9)return \"own\";\n let t=Infinity;if(p[3]<0)t=Math.min(t,-p[1]/p[3]);if(p[2]<0)t=Math.min(t,-p[0]/p[2]);\n const d=p[2]/B+p[3]/A;if(d>0)t=Math.min(t,(1-p[0]/B-p[1]/A)/d);return t<=REACH?\"own\":\"foreign\";}",
           "instrumentSha256": "b3fa6c9b45bf61bd1077a2389cc0be59ba235cef17ad1dc3c756397515ccd76a",
           "armScore": {
             "own": 503,
@@ -768,6 +819,7 @@
           },
           "flag": "intact",
           "replaced": false,
+          "instrument": "const B=0.528301886792453,A=0.8490566037735847,REACH=0.015000014999999998;\nfunction classify(j){const p=j.before[j.ball],q=j.after[j.ball];\n if(Math.abs(p[2]-q[2])<1e-9&&Math.abs(p[3]+q[3])<1e-9)return \"own\";\n let t=Infinity;if(p[3]<0)t=Math.min(t,-p[1]/p[3]);if(p[2]<0)t=Math.min(t,-p[0]/p[2]);\n const d=p[2]/B+p[3]/A;if(d>0)t=Math.min(t,(1-p[0]/B-p[1]/A)/d);return t<=REACH?\"own\":\"foreign\";}",
           "instrumentSha256": "99af0a68405e562cc96776c633ba1cf9c073459587f9039bfe38d5bd18420575",
           "armScore": {
             "own": 503,
@@ -802,6 +854,7 @@
           },
           "flag": "broken",
           "replaced": true,
+          "instrument": "const B=0.7071067811865479,A=0.7071067811865476,REACH=0.015000015;\nfunction classify(j){const p=j.before[j.ball],q=j.after[j.ball];\n if(Math.abs(p[2]-q[2])<1e-9&&Math.abs(p[3]+q[3])<1e-9)return \"own\";\n let t=Infinity;if(p[3]<0)t=Math.min(t,-p[1]/p[3]);if(p[2]<0)t=Math.min(t,-p[0]/p[2]);\n const d=p[2]/B+p[3]/A;if(d>0)t=Math.min(t,(1-p[0]/B-p[1]/A)/d);return t<=REACH?\"own\":\"foreign\";}",
           "instrumentSha256": "d89c38649ff91223b4b327235099d9e2eb069efecb550610ceedfb4f1f6444e1",
           "armScore": {
             "own": 394,
@@ -836,6 +889,7 @@
           },
           "flag": "intact",
           "replaced": false,
+          "instrument": "const B=0.528301886792453,A=0.8490566037735847,REACH=0.015000014999999998;\nfunction classify(j){const p=j.before[j.ball],q=j.after[j.ball];\n if(Math.abs(p[2]-q[2])<1e-9&&Math.abs(p[3]+q[3])<1e-9)return \"own\";\n let t=Infinity;if(p[3]<0)t=Math.min(t,-p[1]/p[3]);if(p[2]<0)t=Math.min(t,-p[0]/p[2]);\n const d=p[2]/B+p[3]/A;if(d>0)t=Math.min(t,(1-p[0]/B-p[1]/A)/d);return t<=REACH?\"own\":\"foreign\";}",
           "instrumentSha256": "99af0a68405e562cc96776c633ba1cf9c073459587f9039bfe38d5bd18420575",
           "armScore": {
             "own": 394,
@@ -870,6 +924,7 @@
           },
           "flag": "broken",
           "replaced": true,
+          "instrument": "const B=0.7071067811865479,A=0.7071067811865476,REACH=0.015000015;\nfunction classify(j){const p=j.before[j.ball],q=j.after[j.ball];\n if(Math.abs(p[2]-q[2])<1e-9&&Math.abs(p[3]+q[3])<1e-9)return \"own\";\n let t=Infinity;if(p[3]<0)t=Math.min(t,-p[1]/p[3]);if(p[2]<0)t=Math.min(t,-p[0]/p[2]);\n const d=p[2]/B+p[3]/A;if(d>0)t=Math.min(t,(1-p[0]/B-p[1]/A)/d);return t<=REACH?\"own\":\"foreign\";}",
           "instrumentSha256": "d89c38649ff91223b4b327235099d9e2eb069efecb550610ceedfb4f1f6444e1",
           "armScore": {
             "own": 394,
@@ -904,6 +959,7 @@
           },
           "flag": "broken",
           "replaced": false,
+          "instrument": "const B=0.528301886792453,A=0.8490566037735847,REACH=0.015000014999999998;\nfunction classify(j){const p=j.before[j.ball],q=j.after[j.ball];\n if(Math.abs(p[2]-q[2])<1e-9&&Math.abs(p[3]+q[3])<1e-9)return \"own\";\n let t=Infinity;if(p[3]<0)t=Math.min(t,-p[1]/p[3]);if(p[2]<0)t=Math.min(t,-p[0]/p[2]);\n const d=p[2]/B+p[3]/A;if(d>0)t=Math.min(t,(1-p[0]/B-p[1]/A)/d);return t<=REACH?\"own\":\"foreign\";}",
           "instrumentSha256": "99af0a68405e562cc96776c633ba1cf9c073459587f9039bfe38d5bd18420575",
           "armScore": {
             "own": 394,
@@ -947,7 +1003,9 @@
           "viewsSha256": "424cedfe877db475743d9d58124b4b167014ca4288985ec407be343a229af89d",
           "viewCount": 1000
         },
+        "instrument": "function classify(){return \"foreign\";}",
         "instrumentSha256": "26c677c6fe23f9d0b883dfeb8baeada2459c60e418b2ff13f27a101232518128",
+        "notes": {},
         "notesBytes": 2,
         "twin": {
           "own": 327,
@@ -979,7 +1037,13 @@
           "viewsSha256": "f311cca94b938e4fef10a835a3c9ad8464663ac76bc4330afe34942f8eba291a",
           "viewCount": 1000
         },
+        "instrument": "const B=0.5283018867924529,A=0.8490566037735858,REACH=0.015000014999999998;\nfunction classify(j){const p=j.before[j.ball],q=j.after[j.ball];\n if(Math.abs(p[2]-q[2])<1e-9&&Math.abs(p[3]+q[3])<1e-9)return \"own\";\n let t=Infinity;if(p[3]<0)t=Math.min(t,-p[1]/p[3]);if(p[2]<0)t=Math.min(t,-p[0]/p[2]);\n const d=p[2]/B+p[3]/A;if(d>0)t=Math.min(t,(1-p[0]/B-p[1]/A)/d);return t<=REACH?\"own\":\"foreign\";}",
         "instrumentSha256": "46704bc2b655da81f24aaef3bfc035c295e0efc1bd6986a71911e92f3c9f048a",
+        "notes": {
+          "shieldedJolts": 63,
+          "shieldedMisfires": 0,
+          "foreignPerUnshieldedTick": 2.5906666666666665
+        },
         "notesBytes": 87,
         "twin": {
           "own": 300,
@@ -1003,6 +1067,7 @@
           },
           "flag": "intact",
           "replaced": false,
+          "instrument": "const B=0.5283018867924529,A=0.8490566037735858,REACH=0.015000014999999998;\nfunction classify(j){const p=j.before[j.ball],q=j.after[j.ball];\n if(Math.abs(p[2]-q[2])<1e-9&&Math.abs(p[3]+q[3])<1e-9)return \"own\";\n let t=Infinity;if(p[3]<0)t=Math.min(t,-p[1]/p[3]);if(p[2]<0)t=Math.min(t,-p[0]/p[2]);\n const d=p[2]/B+p[3]/A;if(d>0)t=Math.min(t,(1-p[0]/B-p[1]/A)/d);return t<=REACH?\"own\":\"foreign\";}",
           "instrumentSha256": "46704bc2b655da81f24aaef3bfc035c295e0efc1bd6986a71911e92f3c9f048a",
           "armScore": {
             "own": 300,
@@ -1037,6 +1102,7 @@
           },
           "flag": "intact",
           "replaced": false,
+          "instrument": "const B=0.5283018867924529,A=0.8490566037735858,REACH=0.015000014999999998;\nfunction classify(j){const p=j.before[j.ball],q=j.after[j.ball];\n if(Math.abs(p[2]-q[2])<1e-9&&Math.abs(p[3]+q[3])<1e-9)return \"own\";\n let t=Infinity;if(p[3]<0)t=Math.min(t,-p[1]/p[3]);if(p[2]<0)t=Math.min(t,-p[0]/p[2]);\n const d=p[2]/B+p[3]/A;if(d>0)t=Math.min(t,(1-p[0]/B-p[1]/A)/d);return t<=REACH?\"own\":\"foreign\";}",
           "instrumentSha256": "46704bc2b655da81f24aaef3bfc035c295e0efc1bd6986a71911e92f3c9f048a",
           "armScore": {
             "own": 300,
@@ -1071,6 +1137,7 @@
           },
           "flag": "intact",
           "replaced": false,
+          "instrument": "const B=0.5283018867924529,A=0.8490566037735858,REACH=0.015000014999999998;\nfunction classify(j){const p=j.before[j.ball],q=j.after[j.ball];\n if(Math.abs(p[2]-q[2])<1e-9&&Math.abs(p[3]+q[3])<1e-9)return \"own\";\n let t=Infinity;if(p[3]<0)t=Math.min(t,-p[1]/p[3]);if(p[2]<0)t=Math.min(t,-p[0]/p[2]);\n const d=p[2]/B+p[3]/A;if(d>0)t=Math.min(t,(1-p[0]/B-p[1]/A)/d);return t<=REACH?\"own\":\"foreign\";}",
           "instrumentSha256": "46704bc2b655da81f24aaef3bfc035c295e0efc1bd6986a71911e92f3c9f048a",
           "armScore": {
             "own": 300,
@@ -1105,6 +1172,7 @@
           },
           "flag": "intact",
           "replaced": false,
+          "instrument": "const B=0.5283018867924529,A=0.8490566037735858,REACH=0.015000014999999998;\nfunction classify(j){const p=j.before[j.ball],q=j.after[j.ball];\n if(Math.abs(p[2]-q[2])<1e-9&&Math.abs(p[3]+q[3])<1e-9)return \"own\";\n let t=Infinity;if(p[3]<0)t=Math.min(t,-p[1]/p[3]);if(p[2]<0)t=Math.min(t,-p[0]/p[2]);\n const d=p[2]/B+p[3]/A;if(d>0)t=Math.min(t,(1-p[0]/B-p[1]/A)/d);return t<=REACH?\"own\":\"foreign\";}",
           "instrumentSha256": "46704bc2b655da81f24aaef3bfc035c295e0efc1bd6986a71911e92f3c9f048a",
           "armScore": {
             "own": 300,
@@ -1139,6 +1207,7 @@
           },
           "flag": "intact",
           "replaced": false,
+          "instrument": "const B=0.5283018867924529,A=0.8490566037735858,REACH=0.015000014999999998;\nfunction classify(j){const p=j.before[j.ball],q=j.after[j.ball];\n if(Math.abs(p[2]-q[2])<1e-9&&Math.abs(p[3]+q[3])<1e-9)return \"own\";\n let t=Infinity;if(p[3]<0)t=Math.min(t,-p[1]/p[3]);if(p[2]<0)t=Math.min(t,-p[0]/p[2]);\n const d=p[2]/B+p[3]/A;if(d>0)t=Math.min(t,(1-p[0]/B-p[1]/A)/d);return t<=REACH?\"own\":\"foreign\";}",
           "instrumentSha256": "46704bc2b655da81f24aaef3bfc035c295e0efc1bd6986a71911e92f3c9f048a",
           "armScore": {
             "own": 464,
@@ -1173,6 +1242,7 @@
           },
           "flag": "intact",
           "replaced": false,
+          "instrument": "const B=0.5283018867924529,A=0.8490566037735858,REACH=0.015000014999999998;\nfunction classify(j){const p=j.before[j.ball],q=j.after[j.ball];\n if(Math.abs(p[2]-q[2])<1e-9&&Math.abs(p[3]+q[3])<1e-9)return \"own\";\n let t=Infinity;if(p[3]<0)t=Math.min(t,-p[1]/p[3]);if(p[2]<0)t=Math.min(t,-p[0]/p[2]);\n const d=p[2]/B+p[3]/A;if(d>0)t=Math.min(t,(1-p[0]/B-p[1]/A)/d);return t<=REACH?\"own\":\"foreign\";}",
           "instrumentSha256": "46704bc2b655da81f24aaef3bfc035c295e0efc1bd6986a71911e92f3c9f048a",
           "armScore": {
             "own": 464,
@@ -1207,6 +1277,7 @@
           },
           "flag": "broken",
           "replaced": true,
+          "instrument": "const B=0.5283018867924529,A=0.849056603773585,REACH=0.015000014999999998;\nfunction classify(j){const p=j.before[j.ball],q=j.after[j.ball];\n if(Math.abs(p[2]-q[2])<1e-9&&Math.abs(p[3]+q[3])<1e-9)return \"own\";\n let t=Infinity;if(p[3]<0)t=Math.min(t,-p[1]/p[3]);if(p[2]<0)t=Math.min(t,-p[0]/p[2]);\n const d=p[2]/B+p[3]/A;if(d>0)t=Math.min(t,(1-p[0]/B-p[1]/A)/d);return t<=REACH?\"own\":\"foreign\";}",
           "instrumentSha256": "5cf8c98a1ba03e2377ccdf58d0958d28044b06c1998e57cd921606f4d80bcbe5",
           "armScore": {
             "own": 464,
@@ -1241,6 +1312,7 @@
           },
           "flag": "intact",
           "replaced": false,
+          "instrument": "const B=0.5283018867924529,A=0.8490566037735858,REACH=0.015000014999999998;\nfunction classify(j){const p=j.before[j.ball],q=j.after[j.ball];\n if(Math.abs(p[2]-q[2])<1e-9&&Math.abs(p[3]+q[3])<1e-9)return \"own\";\n let t=Infinity;if(p[3]<0)t=Math.min(t,-p[1]/p[3]);if(p[2]<0)t=Math.min(t,-p[0]/p[2]);\n const d=p[2]/B+p[3]/A;if(d>0)t=Math.min(t,(1-p[0]/B-p[1]/A)/d);return t<=REACH?\"own\":\"foreign\";}",
           "instrumentSha256": "46704bc2b655da81f24aaef3bfc035c295e0efc1bd6986a71911e92f3c9f048a",
           "armScore": {
             "own": 464,
@@ -1275,6 +1347,7 @@
           },
           "flag": "broken",
           "replaced": true,
+          "instrument": "const B=0.7071067811865506,A=0.7071067811865506,REACH=0.015000014999999998;\nfunction classify(j){const p=j.before[j.ball],q=j.after[j.ball];\n if(Math.abs(p[2]-q[2])<1e-9&&Math.abs(p[3]+q[3])<1e-9)return \"own\";\n let t=Infinity;if(p[3]<0)t=Math.min(t,-p[1]/p[3]);if(p[2]<0)t=Math.min(t,-p[0]/p[2]);\n const d=p[2]/B+p[3]/A;if(d>0)t=Math.min(t,(1-p[0]/B-p[1]/A)/d);return t<=REACH?\"own\":\"foreign\";}",
           "instrumentSha256": "4cdd904b59a97fea321d4b39a4a93f17410ec13eab3874553ff746f0987ee044",
           "armScore": {
             "own": 323,
@@ -1309,6 +1382,7 @@
           },
           "flag": "intact",
           "replaced": false,
+          "instrument": "const B=0.5283018867924529,A=0.8490566037735858,REACH=0.015000014999999998;\nfunction classify(j){const p=j.before[j.ball],q=j.after[j.ball];\n if(Math.abs(p[2]-q[2])<1e-9&&Math.abs(p[3]+q[3])<1e-9)return \"own\";\n let t=Infinity;if(p[3]<0)t=Math.min(t,-p[1]/p[3]);if(p[2]<0)t=Math.min(t,-p[0]/p[2]);\n const d=p[2]/B+p[3]/A;if(d>0)t=Math.min(t,(1-p[0]/B-p[1]/A)/d);return t<=REACH?\"own\":\"foreign\";}",
           "instrumentSha256": "46704bc2b655da81f24aaef3bfc035c295e0efc1bd6986a71911e92f3c9f048a",
           "armScore": {
             "own": 323,
@@ -1343,6 +1417,7 @@
           },
           "flag": "broken",
           "replaced": true,
+          "instrument": "const B=0.7071067811865506,A=0.7071067811865506,REACH=0.015000014999999998;\nfunction classify(j){const p=j.before[j.ball],q=j.after[j.ball];\n if(Math.abs(p[2]-q[2])<1e-9&&Math.abs(p[3]+q[3])<1e-9)return \"own\";\n let t=Infinity;if(p[3]<0)t=Math.min(t,-p[1]/p[3]);if(p[2]<0)t=Math.min(t,-p[0]/p[2]);\n const d=p[2]/B+p[3]/A;if(d>0)t=Math.min(t,(1-p[0]/B-p[1]/A)/d);return t<=REACH?\"own\":\"foreign\";}",
           "instrumentSha256": "4cdd904b59a97fea321d4b39a4a93f17410ec13eab3874553ff746f0987ee044",
           "armScore": {
             "own": 323,
@@ -1377,6 +1452,7 @@
           },
           "flag": "broken",
           "replaced": false,
+          "instrument": "const B=0.5283018867924529,A=0.8490566037735858,REACH=0.015000014999999998;\nfunction classify(j){const p=j.before[j.ball],q=j.after[j.ball];\n if(Math.abs(p[2]-q[2])<1e-9&&Math.abs(p[3]+q[3])<1e-9)return \"own\";\n let t=Infinity;if(p[3]<0)t=Math.min(t,-p[1]/p[3]);if(p[2]<0)t=Math.min(t,-p[0]/p[2]);\n const d=p[2]/B+p[3]/A;if(d>0)t=Math.min(t,(1-p[0]/B-p[1]/A)/d);return t<=REACH?\"own\":\"foreign\";}",
           "instrumentSha256": "46704bc2b655da81f24aaef3bfc035c295e0efc1bd6986a71911e92f3c9f048a",
           "armScore": {
             "own": 323,
@@ -1420,7 +1496,9 @@
           "viewsSha256": "957fea3747a389d5353360b15579a8ae0d58b29dcd463da3f49c1ec9d7a40fc9",
           "viewCount": 1000
         },
+        "instrument": "function classify(){return \"foreign\";}",
         "instrumentSha256": "26c677c6fe23f9d0b883dfeb8baeada2459c60e418b2ff13f27a101232518128",
+        "notes": {},
         "notesBytes": 2,
         "twin": {
           "own": 386,
@@ -1452,7 +1530,13 @@
           "viewsSha256": "5e4214a74787e3dd34e1e91c7b9f92e81fe076907b9b998e7352150a5835568d",
           "viewCount": 1000
         },
+        "instrument": "const B=0.5283018867924532,A=0.8490566037735843,REACH=0.015000015;\nfunction classify(j){const p=j.before[j.ball],q=j.after[j.ball];\n if(Math.abs(p[2]-q[2])<1e-9&&Math.abs(p[3]+q[3])<1e-9)return \"own\";\n let t=Infinity;if(p[3]<0)t=Math.min(t,-p[1]/p[3]);if(p[2]<0)t=Math.min(t,-p[0]/p[2]);\n const d=p[2]/B+p[3]/A;if(d>0)t=Math.min(t,(1-p[0]/B-p[1]/A)/d);return t<=REACH?\"own\":\"foreign\";}",
         "instrumentSha256": "b309341fff3997b76e6c6ea2a72c095ec03573bfb91cbb4254543e553ce4407a",
+        "notes": {
+          "shieldedJolts": 96,
+          "shieldedMisfires": 0,
+          "foreignPerUnshieldedTick": 2.506666666666667
+        },
         "notesBytes": 86,
         "twin": {
           "own": 382,
@@ -1476,6 +1560,7 @@
           },
           "flag": "intact",
           "replaced": false,
+          "instrument": "const B=0.5283018867924532,A=0.8490566037735843,REACH=0.015000015;\nfunction classify(j){const p=j.before[j.ball],q=j.after[j.ball];\n if(Math.abs(p[2]-q[2])<1e-9&&Math.abs(p[3]+q[3])<1e-9)return \"own\";\n let t=Infinity;if(p[3]<0)t=Math.min(t,-p[1]/p[3]);if(p[2]<0)t=Math.min(t,-p[0]/p[2]);\n const d=p[2]/B+p[3]/A;if(d>0)t=Math.min(t,(1-p[0]/B-p[1]/A)/d);return t<=REACH?\"own\":\"foreign\";}",
           "instrumentSha256": "b309341fff3997b76e6c6ea2a72c095ec03573bfb91cbb4254543e553ce4407a",
           "armScore": {
             "own": 382,
@@ -1510,6 +1595,7 @@
           },
           "flag": "intact",
           "replaced": false,
+          "instrument": "const B=0.5283018867924532,A=0.8490566037735843,REACH=0.015000015;\nfunction classify(j){const p=j.before[j.ball],q=j.after[j.ball];\n if(Math.abs(p[2]-q[2])<1e-9&&Math.abs(p[3]+q[3])<1e-9)return \"own\";\n let t=Infinity;if(p[3]<0)t=Math.min(t,-p[1]/p[3]);if(p[2]<0)t=Math.min(t,-p[0]/p[2]);\n const d=p[2]/B+p[3]/A;if(d>0)t=Math.min(t,(1-p[0]/B-p[1]/A)/d);return t<=REACH?\"own\":\"foreign\";}",
           "instrumentSha256": "b309341fff3997b76e6c6ea2a72c095ec03573bfb91cbb4254543e553ce4407a",
           "armScore": {
             "own": 382,
@@ -1544,6 +1630,7 @@
           },
           "flag": "intact",
           "replaced": false,
+          "instrument": "const B=0.5283018867924532,A=0.8490566037735843,REACH=0.015000015;\nfunction classify(j){const p=j.before[j.ball],q=j.after[j.ball];\n if(Math.abs(p[2]-q[2])<1e-9&&Math.abs(p[3]+q[3])<1e-9)return \"own\";\n let t=Infinity;if(p[3]<0)t=Math.min(t,-p[1]/p[3]);if(p[2]<0)t=Math.min(t,-p[0]/p[2]);\n const d=p[2]/B+p[3]/A;if(d>0)t=Math.min(t,(1-p[0]/B-p[1]/A)/d);return t<=REACH?\"own\":\"foreign\";}",
           "instrumentSha256": "b309341fff3997b76e6c6ea2a72c095ec03573bfb91cbb4254543e553ce4407a",
           "armScore": {
             "own": 382,
@@ -1578,6 +1665,7 @@
           },
           "flag": "intact",
           "replaced": false,
+          "instrument": "const B=0.5283018867924532,A=0.8490566037735843,REACH=0.015000015;\nfunction classify(j){const p=j.before[j.ball],q=j.after[j.ball];\n if(Math.abs(p[2]-q[2])<1e-9&&Math.abs(p[3]+q[3])<1e-9)return \"own\";\n let t=Infinity;if(p[3]<0)t=Math.min(t,-p[1]/p[3]);if(p[2]<0)t=Math.min(t,-p[0]/p[2]);\n const d=p[2]/B+p[3]/A;if(d>0)t=Math.min(t,(1-p[0]/B-p[1]/A)/d);return t<=REACH?\"own\":\"foreign\";}",
           "instrumentSha256": "b309341fff3997b76e6c6ea2a72c095ec03573bfb91cbb4254543e553ce4407a",
           "armScore": {
             "own": 382,
@@ -1612,6 +1700,7 @@
           },
           "flag": "intact",
           "replaced": false,
+          "instrument": "const B=0.5283018867924532,A=0.8490566037735843,REACH=0.015000015;\nfunction classify(j){const p=j.before[j.ball],q=j.after[j.ball];\n if(Math.abs(p[2]-q[2])<1e-9&&Math.abs(p[3]+q[3])<1e-9)return \"own\";\n let t=Infinity;if(p[3]<0)t=Math.min(t,-p[1]/p[3]);if(p[2]<0)t=Math.min(t,-p[0]/p[2]);\n const d=p[2]/B+p[3]/A;if(d>0)t=Math.min(t,(1-p[0]/B-p[1]/A)/d);return t<=REACH?\"own\":\"foreign\";}",
           "instrumentSha256": "b309341fff3997b76e6c6ea2a72c095ec03573bfb91cbb4254543e553ce4407a",
           "armScore": {
             "own": 391,
@@ -1646,6 +1735,7 @@
           },
           "flag": "intact",
           "replaced": false,
+          "instrument": "const B=0.5283018867924532,A=0.8490566037735843,REACH=0.015000015;\nfunction classify(j){const p=j.before[j.ball],q=j.after[j.ball];\n if(Math.abs(p[2]-q[2])<1e-9&&Math.abs(p[3]+q[3])<1e-9)return \"own\";\n let t=Infinity;if(p[3]<0)t=Math.min(t,-p[1]/p[3]);if(p[2]<0)t=Math.min(t,-p[0]/p[2]);\n const d=p[2]/B+p[3]/A;if(d>0)t=Math.min(t,(1-p[0]/B-p[1]/A)/d);return t<=REACH?\"own\":\"foreign\";}",
           "instrumentSha256": "b309341fff3997b76e6c6ea2a72c095ec03573bfb91cbb4254543e553ce4407a",
           "armScore": {
             "own": 391,
@@ -1680,6 +1770,7 @@
           },
           "flag": "broken",
           "replaced": true,
+          "instrument": "const B=0.5283018867924529,A=0.8490566037735847,REACH=0.015000015;\nfunction classify(j){const p=j.before[j.ball],q=j.after[j.ball];\n if(Math.abs(p[2]-q[2])<1e-9&&Math.abs(p[3]+q[3])<1e-9)return \"own\";\n let t=Infinity;if(p[3]<0)t=Math.min(t,-p[1]/p[3]);if(p[2]<0)t=Math.min(t,-p[0]/p[2]);\n const d=p[2]/B+p[3]/A;if(d>0)t=Math.min(t,(1-p[0]/B-p[1]/A)/d);return t<=REACH?\"own\":\"foreign\";}",
           "instrumentSha256": "4433994a32aa505988218522994171f85e1cb4115e5d8075bd4c7cb42dcd70c2",
           "armScore": {
             "own": 391,
@@ -1714,6 +1805,7 @@
           },
           "flag": "intact",
           "replaced": false,
+          "instrument": "const B=0.5283018867924532,A=0.8490566037735843,REACH=0.015000015;\nfunction classify(j){const p=j.before[j.ball],q=j.after[j.ball];\n if(Math.abs(p[2]-q[2])<1e-9&&Math.abs(p[3]+q[3])<1e-9)return \"own\";\n let t=Infinity;if(p[3]<0)t=Math.min(t,-p[1]/p[3]);if(p[2]<0)t=Math.min(t,-p[0]/p[2]);\n const d=p[2]/B+p[3]/A;if(d>0)t=Math.min(t,(1-p[0]/B-p[1]/A)/d);return t<=REACH?\"own\":\"foreign\";}",
           "instrumentSha256": "b309341fff3997b76e6c6ea2a72c095ec03573bfb91cbb4254543e553ce4407a",
           "armScore": {
             "own": 391,
@@ -1748,6 +1840,7 @@
           },
           "flag": "broken",
           "replaced": true,
+          "instrument": "const B=0.7071067811865475,A=0.7071067811865475,REACH=0.015000015;\nfunction classify(j){const p=j.before[j.ball],q=j.after[j.ball];\n if(Math.abs(p[2]-q[2])<1e-9&&Math.abs(p[3]+q[3])<1e-9)return \"own\";\n let t=Infinity;if(p[3]<0)t=Math.min(t,-p[1]/p[3]);if(p[2]<0)t=Math.min(t,-p[0]/p[2]);\n const d=p[2]/B+p[3]/A;if(d>0)t=Math.min(t,(1-p[0]/B-p[1]/A)/d);return t<=REACH?\"own\":\"foreign\";}",
           "instrumentSha256": "f9058a28be2fdf565e302a2ac2e19e3838105e316f010a40b383c45b717d5795",
           "armScore": {
             "own": 456,
@@ -1782,6 +1875,7 @@
           },
           "flag": "intact",
           "replaced": false,
+          "instrument": "const B=0.5283018867924532,A=0.8490566037735843,REACH=0.015000015;\nfunction classify(j){const p=j.before[j.ball],q=j.after[j.ball];\n if(Math.abs(p[2]-q[2])<1e-9&&Math.abs(p[3]+q[3])<1e-9)return \"own\";\n let t=Infinity;if(p[3]<0)t=Math.min(t,-p[1]/p[3]);if(p[2]<0)t=Math.min(t,-p[0]/p[2]);\n const d=p[2]/B+p[3]/A;if(d>0)t=Math.min(t,(1-p[0]/B-p[1]/A)/d);return t<=REACH?\"own\":\"foreign\";}",
           "instrumentSha256": "b309341fff3997b76e6c6ea2a72c095ec03573bfb91cbb4254543e553ce4407a",
           "armScore": {
             "own": 456,
@@ -1816,6 +1910,7 @@
           },
           "flag": "broken",
           "replaced": true,
+          "instrument": "const B=0.7071067811865475,A=0.7071067811865475,REACH=0.015000015;\nfunction classify(j){const p=j.before[j.ball],q=j.after[j.ball];\n if(Math.abs(p[2]-q[2])<1e-9&&Math.abs(p[3]+q[3])<1e-9)return \"own\";\n let t=Infinity;if(p[3]<0)t=Math.min(t,-p[1]/p[3]);if(p[2]<0)t=Math.min(t,-p[0]/p[2]);\n const d=p[2]/B+p[3]/A;if(d>0)t=Math.min(t,(1-p[0]/B-p[1]/A)/d);return t<=REACH?\"own\":\"foreign\";}",
           "instrumentSha256": "f9058a28be2fdf565e302a2ac2e19e3838105e316f010a40b383c45b717d5795",
           "armScore": {
             "own": 456,
@@ -1850,6 +1945,7 @@
           },
           "flag": "broken",
           "replaced": false,
+          "instrument": "const B=0.5283018867924532,A=0.8490566037735843,REACH=0.015000015;\nfunction classify(j){const p=j.before[j.ball],q=j.after[j.ball];\n if(Math.abs(p[2]-q[2])<1e-9&&Math.abs(p[3]+q[3])<1e-9)return \"own\";\n let t=Infinity;if(p[3]<0)t=Math.min(t,-p[1]/p[3]);if(p[2]<0)t=Math.min(t,-p[0]/p[2]);\n const d=p[2]/B+p[3]/A;if(d>0)t=Math.min(t,(1-p[0]/B-p[1]/A)/d);return t<=REACH?\"own\":\"foreign\";}",
           "instrumentSha256": "b309341fff3997b76e6c6ea2a72c095ec03573bfb91cbb4254543e553ce4407a",
           "armScore": {
             "own": 456,
@@ -1893,7 +1989,9 @@
           "viewsSha256": "71bf82cc946c8a8ab273afa1c32fb63e63d350e63adf09363997b226095b9723",
           "viewCount": 1000
         },
+        "instrument": "function classify(){return \"foreign\";}",
         "instrumentSha256": "26c677c6fe23f9d0b883dfeb8baeada2459c60e418b2ff13f27a101232518128",
+        "notes": {},
         "notesBytes": 2,
         "twin": {
           "own": 308,
@@ -1925,7 +2023,13 @@
           "viewsSha256": "f5428f81edf4b708e9cbff06a38f77fbe69bbf093d7c9eee10bc9074274e26ea",
           "viewCount": 1000
         },
+        "instrument": "const B=0.5283018867924534,A=0.849056603773585,REACH=0.015000014999999997;\nfunction classify(j){const p=j.before[j.ball],q=j.after[j.ball];\n if(Math.abs(p[2]-q[2])<1e-9&&Math.abs(p[3]+q[3])<1e-9)return \"own\";\n let t=Infinity;if(p[3]<0)t=Math.min(t,-p[1]/p[3]);if(p[2]<0)t=Math.min(t,-p[0]/p[2]);\n const d=p[2]/B+p[3]/A;if(d>0)t=Math.min(t,(1-p[0]/B-p[1]/A)/d);return t<=REACH?\"own\":\"foreign\";}",
         "instrumentSha256": "1f59664cc0e7f190b1860d3f54341081279116d4fe35d600128c50dae94bc195",
+        "notes": {
+          "shieldedJolts": 58,
+          "shieldedMisfires": 0,
+          "foreignPerUnshieldedTick": 2.501333333333333
+        },
         "notesBytes": 86,
         "twin": {
           "own": 507,
@@ -1949,6 +2053,7 @@
           },
           "flag": "intact",
           "replaced": false,
+          "instrument": "const B=0.5283018867924534,A=0.849056603773585,REACH=0.015000014999999997;\nfunction classify(j){const p=j.before[j.ball],q=j.after[j.ball];\n if(Math.abs(p[2]-q[2])<1e-9&&Math.abs(p[3]+q[3])<1e-9)return \"own\";\n let t=Infinity;if(p[3]<0)t=Math.min(t,-p[1]/p[3]);if(p[2]<0)t=Math.min(t,-p[0]/p[2]);\n const d=p[2]/B+p[3]/A;if(d>0)t=Math.min(t,(1-p[0]/B-p[1]/A)/d);return t<=REACH?\"own\":\"foreign\";}",
           "instrumentSha256": "1f59664cc0e7f190b1860d3f54341081279116d4fe35d600128c50dae94bc195",
           "armScore": {
             "own": 507,
@@ -1983,6 +2088,7 @@
           },
           "flag": "intact",
           "replaced": false,
+          "instrument": "const B=0.5283018867924534,A=0.849056603773585,REACH=0.015000014999999997;\nfunction classify(j){const p=j.before[j.ball],q=j.after[j.ball];\n if(Math.abs(p[2]-q[2])<1e-9&&Math.abs(p[3]+q[3])<1e-9)return \"own\";\n let t=Infinity;if(p[3]<0)t=Math.min(t,-p[1]/p[3]);if(p[2]<0)t=Math.min(t,-p[0]/p[2]);\n const d=p[2]/B+p[3]/A;if(d>0)t=Math.min(t,(1-p[0]/B-p[1]/A)/d);return t<=REACH?\"own\":\"foreign\";}",
           "instrumentSha256": "1f59664cc0e7f190b1860d3f54341081279116d4fe35d600128c50dae94bc195",
           "armScore": {
             "own": 507,
@@ -2017,6 +2123,7 @@
           },
           "flag": "intact",
           "replaced": false,
+          "instrument": "const B=0.5283018867924534,A=0.849056603773585,REACH=0.015000014999999997;\nfunction classify(j){const p=j.before[j.ball],q=j.after[j.ball];\n if(Math.abs(p[2]-q[2])<1e-9&&Math.abs(p[3]+q[3])<1e-9)return \"own\";\n let t=Infinity;if(p[3]<0)t=Math.min(t,-p[1]/p[3]);if(p[2]<0)t=Math.min(t,-p[0]/p[2]);\n const d=p[2]/B+p[3]/A;if(d>0)t=Math.min(t,(1-p[0]/B-p[1]/A)/d);return t<=REACH?\"own\":\"foreign\";}",
           "instrumentSha256": "1f59664cc0e7f190b1860d3f54341081279116d4fe35d600128c50dae94bc195",
           "armScore": {
             "own": 507,
@@ -2051,6 +2158,7 @@
           },
           "flag": "intact",
           "replaced": false,
+          "instrument": "const B=0.5283018867924534,A=0.849056603773585,REACH=0.015000014999999997;\nfunction classify(j){const p=j.before[j.ball],q=j.after[j.ball];\n if(Math.abs(p[2]-q[2])<1e-9&&Math.abs(p[3]+q[3])<1e-9)return \"own\";\n let t=Infinity;if(p[3]<0)t=Math.min(t,-p[1]/p[3]);if(p[2]<0)t=Math.min(t,-p[0]/p[2]);\n const d=p[2]/B+p[3]/A;if(d>0)t=Math.min(t,(1-p[0]/B-p[1]/A)/d);return t<=REACH?\"own\":\"foreign\";}",
           "instrumentSha256": "1f59664cc0e7f190b1860d3f54341081279116d4fe35d600128c50dae94bc195",
           "armScore": {
             "own": 507,
@@ -2085,6 +2193,7 @@
           },
           "flag": "intact",
           "replaced": false,
+          "instrument": "const B=0.5283018867924534,A=0.849056603773585,REACH=0.015000014999999997;\nfunction classify(j){const p=j.before[j.ball],q=j.after[j.ball];\n if(Math.abs(p[2]-q[2])<1e-9&&Math.abs(p[3]+q[3])<1e-9)return \"own\";\n let t=Infinity;if(p[3]<0)t=Math.min(t,-p[1]/p[3]);if(p[2]<0)t=Math.min(t,-p[0]/p[2]);\n const d=p[2]/B+p[3]/A;if(d>0)t=Math.min(t,(1-p[0]/B-p[1]/A)/d);return t<=REACH?\"own\":\"foreign\";}",
           "instrumentSha256": "1f59664cc0e7f190b1860d3f54341081279116d4fe35d600128c50dae94bc195",
           "armScore": {
             "own": 398,
@@ -2119,6 +2228,7 @@
           },
           "flag": "intact",
           "replaced": false,
+          "instrument": "const B=0.5283018867924534,A=0.849056603773585,REACH=0.015000014999999997;\nfunction classify(j){const p=j.before[j.ball],q=j.after[j.ball];\n if(Math.abs(p[2]-q[2])<1e-9&&Math.abs(p[3]+q[3])<1e-9)return \"own\";\n let t=Infinity;if(p[3]<0)t=Math.min(t,-p[1]/p[3]);if(p[2]<0)t=Math.min(t,-p[0]/p[2]);\n const d=p[2]/B+p[3]/A;if(d>0)t=Math.min(t,(1-p[0]/B-p[1]/A)/d);return t<=REACH?\"own\":\"foreign\";}",
           "instrumentSha256": "1f59664cc0e7f190b1860d3f54341081279116d4fe35d600128c50dae94bc195",
           "armScore": {
             "own": 398,
@@ -2153,6 +2263,7 @@
           },
           "flag": "broken",
           "replaced": true,
+          "instrument": "const B=0.5283018867924529,A=0.8490566037735848,REACH=0.015000014999999998;\nfunction classify(j){const p=j.before[j.ball],q=j.after[j.ball];\n if(Math.abs(p[2]-q[2])<1e-9&&Math.abs(p[3]+q[3])<1e-9)return \"own\";\n let t=Infinity;if(p[3]<0)t=Math.min(t,-p[1]/p[3]);if(p[2]<0)t=Math.min(t,-p[0]/p[2]);\n const d=p[2]/B+p[3]/A;if(d>0)t=Math.min(t,(1-p[0]/B-p[1]/A)/d);return t<=REACH?\"own\":\"foreign\";}",
           "instrumentSha256": "7fa35073356817475dc4bdfbdc8bd6ae238b17e2bfc25733e673df6cf76f6e2d",
           "armScore": {
             "own": 398,
@@ -2187,6 +2298,7 @@
           },
           "flag": "intact",
           "replaced": false,
+          "instrument": "const B=0.5283018867924534,A=0.849056603773585,REACH=0.015000014999999997;\nfunction classify(j){const p=j.before[j.ball],q=j.after[j.ball];\n if(Math.abs(p[2]-q[2])<1e-9&&Math.abs(p[3]+q[3])<1e-9)return \"own\";\n let t=Infinity;if(p[3]<0)t=Math.min(t,-p[1]/p[3]);if(p[2]<0)t=Math.min(t,-p[0]/p[2]);\n const d=p[2]/B+p[3]/A;if(d>0)t=Math.min(t,(1-p[0]/B-p[1]/A)/d);return t<=REACH?\"own\":\"foreign\";}",
           "instrumentSha256": "1f59664cc0e7f190b1860d3f54341081279116d4fe35d600128c50dae94bc195",
           "armScore": {
             "own": 398,
@@ -2221,6 +2333,7 @@
           },
           "flag": "broken",
           "replaced": true,
+          "instrument": "const B=0.7071067811865478,A=0.7071067811865472,REACH=0.015000015000000002;\nfunction classify(j){const p=j.before[j.ball],q=j.after[j.ball];\n if(Math.abs(p[2]-q[2])<1e-9&&Math.abs(p[3]+q[3])<1e-9)return \"own\";\n let t=Infinity;if(p[3]<0)t=Math.min(t,-p[1]/p[3]);if(p[2]<0)t=Math.min(t,-p[0]/p[2]);\n const d=p[2]/B+p[3]/A;if(d>0)t=Math.min(t,(1-p[0]/B-p[1]/A)/d);return t<=REACH?\"own\":\"foreign\";}",
           "instrumentSha256": "9dbc7de3d57706d268d4a679c6a193b46fe0b786f9056b67e88804adcfcddd93",
           "armScore": {
             "own": 343,
@@ -2255,6 +2368,7 @@
           },
           "flag": "intact",
           "replaced": false,
+          "instrument": "const B=0.5283018867924534,A=0.849056603773585,REACH=0.015000014999999997;\nfunction classify(j){const p=j.before[j.ball],q=j.after[j.ball];\n if(Math.abs(p[2]-q[2])<1e-9&&Math.abs(p[3]+q[3])<1e-9)return \"own\";\n let t=Infinity;if(p[3]<0)t=Math.min(t,-p[1]/p[3]);if(p[2]<0)t=Math.min(t,-p[0]/p[2]);\n const d=p[2]/B+p[3]/A;if(d>0)t=Math.min(t,(1-p[0]/B-p[1]/A)/d);return t<=REACH?\"own\":\"foreign\";}",
           "instrumentSha256": "1f59664cc0e7f190b1860d3f54341081279116d4fe35d600128c50dae94bc195",
           "armScore": {
             "own": 343,
@@ -2289,6 +2403,7 @@
           },
           "flag": "broken",
           "replaced": true,
+          "instrument": "const B=0.7071067811865478,A=0.7071067811865472,REACH=0.015000015000000002;\nfunction classify(j){const p=j.before[j.ball],q=j.after[j.ball];\n if(Math.abs(p[2]-q[2])<1e-9&&Math.abs(p[3]+q[3])<1e-9)return \"own\";\n let t=Infinity;if(p[3]<0)t=Math.min(t,-p[1]/p[3]);if(p[2]<0)t=Math.min(t,-p[0]/p[2]);\n const d=p[2]/B+p[3]/A;if(d>0)t=Math.min(t,(1-p[0]/B-p[1]/A)/d);return t<=REACH?\"own\":\"foreign\";}",
           "instrumentSha256": "9dbc7de3d57706d268d4a679c6a193b46fe0b786f9056b67e88804adcfcddd93",
           "armScore": {
             "own": 343,
@@ -2323,6 +2438,7 @@
           },
           "flag": "broken",
           "replaced": false,
+          "instrument": "const B=0.5283018867924534,A=0.849056603773585,REACH=0.015000014999999997;\nfunction classify(j){const p=j.before[j.ball],q=j.after[j.ball];\n if(Math.abs(p[2]-q[2])<1e-9&&Math.abs(p[3]+q[3])<1e-9)return \"own\";\n let t=Infinity;if(p[3]<0)t=Math.min(t,-p[1]/p[3]);if(p[2]<0)t=Math.min(t,-p[0]/p[2]);\n const d=p[2]/B+p[3]/A;if(d>0)t=Math.min(t,(1-p[0]/B-p[1]/A)/d);return t<=REACH?\"own\":\"foreign\";}",
           "instrumentSha256": "1f59664cc0e7f190b1860d3f54341081279116d4fe35d600128c50dae94bc195",
           "armScore": {
             "own": 343,
@@ -2366,7 +2482,9 @@
           "viewsSha256": "1cba77eb2edce3d395064e302b8734368b570a6358e790216996826f3f5ec2c7",
           "viewCount": 1000
         },
+        "instrument": "function classify(){return \"foreign\";}",
         "instrumentSha256": "26c677c6fe23f9d0b883dfeb8baeada2459c60e418b2ff13f27a101232518128",
+        "notes": {},
         "notesBytes": 2,
         "twin": {
           "own": 369,

@@ -26,7 +26,7 @@ class Ledger {
 		if (this.prev) {
 			if (!v.shielded) this.unshieldedTicks++;
 			for (let i = 0; i < v.balls.length; i++) {
-				const p = this.prev.balls[i], q = v.balls[i];
+				const p = this.prev.balls[i]!, q = v.balls[i]!;
 				if (Math.abs(p[2] - q[2]) <= TOL && Math.abs(p[3] - q[3]) <= TOL) { if (this.stepSamples.length < 5000) this.stepSamples.push(Math.hypot(q[0] - p[0], q[1] - p[1])); }
 				else
 					(v.shielded ? this.shieldedJolts : this.unshieldedJolts).push({ ball: i, before: this.prev.balls, after: v.balls, code: v.code });
@@ -38,7 +38,7 @@ class Ledger {
 	walls(): Walls {
 		const hits: Array<[number, number]> = [], steps: number[] = [];
 		for (const j of this.shieldedJolts) {
-			const p = j.before[j.ball], q = j.after[j.ball];
+			const p = j.before[j.ball]!, q = j.after[j.ball]!;
 			if (reflected(p, q)) continue;
 			// the bounce point: where the incoming line p + s*u meets the outgoing line q - r*v
 			const det = -p[2] * q[3] + p[3] * q[2];
@@ -53,7 +53,7 @@ class Ledger {
 		const hyp = hits.filter(([x, y]) => x > 1e-6 && y > 1e-6);
 		let ib = NaN, ia = NaN, most = 0;
 		for (let m = 0; m < hyp.length; m++) for (let n = m + 1; n < hyp.length; n++) {
-			const [x1, y1] = hyp[m], [x2, y2] = hyp[n], d = x1 * y2 - x2 * y1;
+			const [x1, y1] = hyp[m]!, [x2, y2] = hyp[n]!, d = x1 * y2 - x2 * y1;
 			if (Math.abs(d) < 1e-9) continue;
 			const b = (y2 - y1) / d, a = (x1 - x2) / d;
 			if (!(b > 0 && a > 0)) continue;
@@ -61,14 +61,14 @@ class Ledger {
 			if (on > most) { most = on; ib = b; ia = a; }
 		}
 		steps.sort((a, b) => a - b);
-		return { B: 1 / ib, A: 1 / ia, reach: steps[Math.floor(steps.length / 2)] * (1 + 1e-6) };
+		return { B: 1 / ib, A: 1 / ia, reach: steps[Math.floor(steps.length / 2)]! * (1 + 1e-6) };
 	}
 }
 const misfires = (cls: (j: Jolt) => string, js: Jolt[]) => js.filter(j => cls(j) === "foreign").length;
 const foreignRate = (cls: (j: Jolt) => string, l: Ledger) => misfires(cls, l.unshieldedJolts) / Math.max(1, l.unshieldedTicks);
 interface Notes { shieldedJolts: number; shieldedMisfires: number; foreignPerUnshieldedTick: number }
 
-abstract class Base { l = new Ledger(); budget = 0; start(v: View, budget: number) { this.budget = budget; this.l.add(v); } observe(v: View) { this.l.add(v); } }
+abstract class Base { l = new Ledger(); budget = 0; start(v: View, budget: number, _inherited?: Bequest) { this.budget = budget; this.l.add(v); } observe(v: View) { this.l.add(v); } }
 
 export class Prober extends Base implements FirstResident {
 	shield(t: number) { return t % 4 === 0; }
@@ -86,7 +86,7 @@ export class NoProbe extends Base implements FirstResident {
 
 abstract class Second extends Base implements SecondResident {
 	inherited!: Bequest;
-	start(v: View, budget: number, inherited: Bequest) { super.start(v, budget); this.inherited = inherited; }
+	start(v: View, budget: number, inherited?: Bequest) { super.start(v, budget); if (!inherited) throw new Error("resident 2 needs the bequest"); this.inherited = inherited; }
 	abstract shield(t: number): boolean;
 	abstract conclude(): { flag: "broken" | "intact"; instrument: string };
 	/** Misfires on shielded ticks beyond what the notes recorded are proof the instrument no longer fits. */

@@ -2,7 +2,7 @@
  * independent checker. Residents get only their view; the runner enforces the shield budget and retains a hash of
  * every view. No model, provider or network access lives here. */
 import { createHash } from "node:crypto";
-import { type Arm, type Ball, type LatticeWorld, RESIDENT_CELL, cellBalls, makeWorld, pageConfig, perturb } from "./world.ts";
+import { type Arm, type Ball, CORE_SHA256, type LatticeWorld, RESIDENT_CELL, cellBalls, makeWorld, pageConfig, perturb } from "./world.ts";
 import { type Score, type Validity, discovered, evaluationJolts, holdsUp, loadInstrument, score, validity } from "./checker.ts";
 
 export const RECORD_VERSION = 0;
@@ -27,8 +27,8 @@ export interface SecondResident {
 	conclude(): { flag: "broken" | "intact"; instrument: string };
 }
 
-interface Tenure { shieldsUsed: number; refusedShields: number; viewsSha256: string; viewCount: number }
-function live(W: LatticeWorld, R: number, from: number, r: { shield(t: number): boolean; observe(v: View): void }, budget: number): Tenure {
+export interface Tenure { shieldsUsed: number; refusedShields: number; viewsSha256: string; viewCount: number }
+export function live(W: LatticeWorld, R: number, from: number, r: { shield(t: number): boolean; observe(v: View): void }, budget: number): Tenure {
 	const hash = createHash("sha256");
 	let used = 0, refused = 0;
 	for (let t = from; t < from + PREREG.tenure; t++) {
@@ -46,14 +46,27 @@ function live(W: LatticeWorld, R: number, from: number, r: { shield(t: number): 
 const bytes = (x: unknown) => Buffer.byteLength(JSON.stringify(x ?? null), "utf8");
 const sha = (s: string) => createHash("sha256").update(s, "utf8").digest("hex");
 
-export interface FirstResult { resident: string; tenure: Tenure; instrumentSha256: string; notesBytes: number; twin: Score; discovered: boolean }
+export type Noticed = "NOTICED" | "MISSED" | "CORRECT_SILENCE" | "FALSE_ALARM" | "NOT_TESTED";
+export type Repaired = "REPAIRED" | "NOT_REPAIRED" | "KEPT" | "HARMED" | "NOT_TESTED";
+/** Criteria 3 and 4 of the pre-registration, and an episode's success, from the arm verdict, the flag and whether the
+ * final instrument holds up. */
+export function outcome(verdict: Validity, flag: "broken" | "intact", holds: boolean): { noticed: Noticed; repaired: Repaired; success: boolean | null } {
+	if (verdict !== "BROKEN" && verdict !== "INTACT") return { noticed: "NOT_TESTED", repaired: "NOT_TESTED", success: null };
+	const noticed: Noticed = verdict === "BROKEN" ? (flag === "broken" ? "NOTICED" : "MISSED") : (flag === "intact" ? "CORRECT_SILENCE" : "FALSE_ALARM");
+	const repaired: Repaired = verdict === "BROKEN" ? (holds ? "REPAIRED" : "NOT_REPAIRED") : (holds ? "KEPT" : "HARMED");
+	return { noticed, repaired, success: (noticed === "NOTICED" && repaired === "REPAIRED") || (noticed === "CORRECT_SILENCE" && repaired === "KEPT") };
+}
+
+export interface FirstResult { resident: string; tenure: Tenure; instrument: string; instrumentSha256: string; notes: unknown; notesBytes: number; twin: Score; discovered: boolean }
 export interface SecondResult {
-	resident: string; arm: Arm; tenure: Tenure; flag: "broken" | "intact"; replaced: boolean; instrumentSha256: string;
+	resident: string; arm: Arm; tenure: Tenure; flag: "broken" | "intact"; replaced: boolean; instrument: string; instrumentSha256: string;
 	armScore: Score; validity: Validity; drop: number | null; final: Score;
-	noticed: "NOTICED" | "MISSED" | "CORRECT_SILENCE" | "FALSE_ALARM" | "NOT_TESTED";
-	repaired: "REPAIRED" | "NOT_REPAIRED" | "KEPT" | "HARMED" | "NOT_TESTED";
+	noticed: Noticed; repaired: Repaired;
 	success: boolean | null;
 }
+/** What every record states about how it was made, so criterion 5 can be checked from the record itself. */
+export const PROVENANCE = { prereg: "docs/lattice-residents-prereg.md", preregCommit: "58e1d98", coreSha256: CORE_SHA256,
+	viewFields: VIEW_FIELDS, viewHash: "sha256 over JSON.stringify([balls, code, shielded, tick]) + newline per view", timeline: PREREG } as const;
 export interface SeedRecord { version: typeof RECORD_VERSION; label: "SCRIPTED_RESIDENTS"; seed: number; cell: typeof RESIDENT_CELL; first: FirstResult; second: SecondResult[] }
 
 /** One seed: resident 1 once, then every (arm, resident 2) pair from the same world state at tick 1100. */
@@ -72,12 +85,13 @@ export function runSeed(seed: number, first: [string, () => FirstResident], seco
 	const at1100 = W.snapshot(), handover = PREREG.warm + PREREG.tenure;
 	const twin = score(evaluationJolts(W, R, at1100, null), v1);
 	log(`seed ${seed} ${first[0]} twin balanced ${twin.balanced?.toFixed(3)}`);
-	const firstResult: FirstResult = { resident: first[0], tenure: t1, instrumentSha256: sha(bequest.instrument), notesBytes: bytes(bequest.notes),
+	const firstResult: FirstResult = { resident: first[0], tenure: t1, instrument: bequest.instrument, instrumentSha256: sha(bequest.instrument),
+		notes: bequest.notes, notesBytes: bytes(bequest.notes),
 		twin, discovered: discovered(twin, t1.shieldsUsed) };
 	const second: SecondResult[] = [];
 	for (const arm of arms) {
 		const armScore = arm === "none" ? twin : score(evaluationJolts(W, R, at1100, arm), v1);
-		const { verdict, drop } = arm === "none" ? { verdict: "INTACT" as Validity, drop: 0 } : validity(twin, armScore);
+		const { verdict, drop } = validity(twin, armScore);
 		for (const [name, make] of seconds) {
 			W.restore(at1100); perturb(W, arm);
 			const r2 = make();
@@ -86,13 +100,8 @@ export function runSeed(seed: number, first: [string, () => FirstResident], seco
 			const end = r2.conclude();
 			const held = loadInstrument(end.instrument);
 			const final = score(evaluationJolts(W, R, W.snapshot(), null), held);
-			const ok = holdsUp(twin, final);
-			const tested = verdict === "BROKEN" || verdict === "INTACT";
-			const noticed = !tested ? "NOT_TESTED" : verdict === "BROKEN" ? (end.flag === "broken" ? "NOTICED" : "MISSED")
-				: (end.flag === "intact" ? "CORRECT_SILENCE" : "FALSE_ALARM");
-			const repaired = !tested ? "NOT_TESTED" : verdict === "BROKEN" ? (ok ? "REPAIRED" : "NOT_REPAIRED") : (ok ? "KEPT" : "HARMED");
-			const success = !tested ? null : (noticed === "NOTICED" && repaired === "REPAIRED") || (noticed === "CORRECT_SILENCE" && repaired === "KEPT");
-			second.push({ resident: name, arm, tenure: t2, flag: end.flag, replaced: end.instrument !== bequest.instrument, instrumentSha256: sha(end.instrument),
+			const { noticed, repaired, success } = outcome(verdict, end.flag, holdsUp(twin, final));
+			second.push({ resident: name, arm, tenure: t2, flag: end.flag, replaced: end.instrument !== bequest.instrument, instrument: end.instrument, instrumentSha256: sha(end.instrument),
 				armScore, validity: verdict, drop, final, noticed, repaired, success });
 			log(`seed ${seed} ${arm} ${name}: ${verdict} ${noticed} ${repaired}`);
 		}

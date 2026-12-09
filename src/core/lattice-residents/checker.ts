@@ -32,24 +32,33 @@ export function labelledTick(W: LatticeWorld, R: number, shielded: boolean): Lab
 	W.restore(snap);
 	W.blockCell = shielded ? R : -1; W.tick(); W.blockCell = -1;
 	const after = cellBalls(W, R), code = W.watchCode, out: LabelledJolt[] = [];
-	for (let i = 0; i < W.K; i++) if (moved(before[i], after[i]))
-		out.push({ ball: i, before, after, code, shielded, cause: moved(alone[i], after[i]) ? "foreign" : "own" });
+	for (let i = 0; i < W.K; i++) if (moved(before[i]!, after[i]!))
+		out.push({ ball: i, before, after, code, shielded, cause: moved(alone[i]!, after[i]!) ? "foreign" : "own" });
 	return out;
 }
 
-/** An instrument is JavaScript source defining classify(jolt) -> "own" | "foreign". It runs in a fresh context with
- * no require, process or I/O. node:vm is not a security boundary: it is enough for authored controls; a
- * model-written instrument needs a process sandbox first (prereg, "Before any model resident"). */
+/** An instrument is JavaScript source defining classify(jolt) -> "own" | "foreign". Each call runs in a fresh context
+ * created from a null-prototype object (no require, process or I/O, no host constructors reachable through it), with
+ * the jolt passed in as JSON and a 50 ms limit, so an instrument keeps no state between calls and cannot hang a run.
+ * node:vm is still not a security boundary: it is enough for authored controls; a model-written instrument needs a
+ * process sandbox first (prereg, "Before any model resident"). */
 export const INSTRUMENT_MAX_BYTES = 16384;
+export const CALL_MS = 50;
 export type Classify = (j: Jolt) => Cause;
 export function loadInstrument(source: string): Classify {
 	if (Buffer.byteLength(source, "utf8") > INSTRUMENT_MAX_BYTES) throw new Error("instrument over 16 KB");
-	const ctx = createContext({});
-	new Script(`"use strict";${source}\n;globalThis.__call=typeof classify==="function"?(s)=>classify(JSON.parse(s)):null;`).runInContext(ctx, { timeout: 1000 });
-	const call = (ctx as { __call?: unknown }).__call;
-	if (typeof call !== "function") throw new Error("instrument defines no classify function");
+	const define = new Script(`"use strict";${source}\n;typeof classify==="function"`);
+	const call = new Script(`"use strict";String(classify(JSON.parse(__jolt)))`);
+	const fresh = () => {
+		const ctx = createContext(Object.create(null) as object);
+		if (define.runInContext(ctx, { timeout: 1000 }) !== true) throw new Error("instrument defines no classify function");
+		return ctx;
+	};
+	fresh();
 	return (j: Jolt) => {
-		const r = (call as (s: string) => unknown)(JSON.stringify({ ball: j.ball, before: j.before, after: j.after, code: j.code }));
+		const ctx = fresh();
+		(ctx as { __jolt?: string }).__jolt = JSON.stringify({ ball: j.ball, before: j.before, after: j.after, code: j.code });
+		const r: unknown = call.runInContext(ctx, { timeout: CALL_MS });
 		if (r !== "own" && r !== "foreign") throw new Error(`instrument returned ${String(r)}`);
 		return r;
 	};
