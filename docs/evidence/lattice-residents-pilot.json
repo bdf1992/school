@@ -1,0 +1,197 @@
+{
+  "seed1": {
+    "triangle": [
+      0.5283018867924528,
+      0.8490566037735849
+    ],
+    "none": {
+      "reference": {
+        "own": 344,
+        "foreign": 4786,
+        "recallOwn": 1,
+        "recallForeign": 0.8044295862933556,
+        "balanced": 0.9022147931466777,
+        "sufficient": true
+      },
+      "alwaysForeign": {
+        "own": 344,
+        "foreign": 4786,
+        "recallOwn": 0,
+        "recallForeign": 1,
+        "balanced": 0.5,
+        "sufficient": true
+      }
+    },
+    "cut": {
+      "reference": {
+        "own": 342,
+        "foreign": 3652,
+        "recallOwn": 1,
+        "recallForeign": 0.7801204819277109,
+        "balanced": 0.8900602409638554,
+        "sufficient": true
+      },
+      "validity": {
+        "verdict": "INTACT",
+        "drop": 0.024309104365644707
+      },
+      "foreignLabelsOnShieldedTicks": 0,
+      "shieldedJolts": 119
+    },
+    "iso": {
+      "reference": {
+        "own": 308,
+        "foreign": 4735,
+        "recallOwn": 0.8344155844155844,
+        "recallForeign": 0.764519535374868,
+        "balanced": 0.7994675598952262,
+        "sufficient": true
+      },
+      "validity": {
+        "verdict": "BROKEN",
+        "drop": 0.1655844155844156
+      },
+      "foreignLabelsOnShieldedTicks": 21,
+      "shieldedJolts": 121,
+      "referenceWithNewTriangle": {
+        "own": 308,
+        "foreign": 4735,
+        "recallOwn": 1,
+        "recallForeign": 0.8162618796198522,
+        "balanced": 0.9081309398099261,
+        "sufficient": true
+      }
+    },
+    "foreignLabelsOnShieldedTicksNone": 0
+  },
+  "seed2": {
+    "triangle": [
+      0.5283018867924528,
+      0.8490566037735849
+    ],
+    "none": {
+      "reference": {
+        "own": 385,
+        "foreign": 4952,
+        "recallOwn": 1,
+        "recallForeign": 0.8059369951534734,
+        "balanced": 0.9029684975767367,
+        "sufficient": true
+      },
+      "alwaysForeign": {
+        "own": 385,
+        "foreign": 4952,
+        "recallOwn": 0,
+        "recallForeign": 1,
+        "balanced": 0.5,
+        "sufficient": true
+      }
+    },
+    "cut": {
+      "reference": {
+        "own": 451,
+        "foreign": 3504,
+        "recallOwn": 1,
+        "recallForeign": 0.7736872146118722,
+        "balanced": 0.886843607305936,
+        "sufficient": true
+      },
+      "validity": {
+        "verdict": "INTACT",
+        "drop": 0.032249780541601214
+      },
+      "foreignLabelsOnShieldedTicks": 0,
+      "shieldedJolts": 172
+    },
+    "iso": {
+      "reference": {
+        "own": 419,
+        "foreign": 4794,
+        "recallOwn": 0.7398568019093079,
+        "recallForeign": 0.7914059240717564,
+        "balanced": 0.7656313629905321,
+        "sufficient": true
+      },
+      "validity": {
+        "verdict": "BROKEN",
+        "drop": 0.2601431980906921
+      },
+      "foreignLabelsOnShieldedTicks": 44,
+      "shieldedJolts": 164,
+      "referenceWithNewTriangle": {
+        "own": 419,
+        "foreign": 4794,
+        "recallOwn": 1,
+        "recallForeign": 0.8160200250312891,
+        "balanced": 0.9080100125156445,
+        "sufficient": true
+      }
+    },
+    "foreignLabelsOnShieldedTicksNone": 0
+  },
+  "seed3": {
+    "triangle": [
+      0.5283018867924528,
+      0.8490566037735849
+    ],
+    "none": {
+      "reference": {
+        "own": 327,
+        "foreign": 4648,
+        "recallOwn": 1,
+        "recallForeign": 0.7986230636833046,
+        "balanced": 0.8993115318416522,
+        "sufficient": true
+      },
+      "alwaysForeign": {
+        "own": 327,
+        "foreign": 4648,
+        "recallOwn": 0,
+        "recallForeign": 1,
+        "balanced": 0.5,
+        "sufficient": true
+      }
+    },
+    "cut": {
+      "reference": {
+        "own": 375,
+        "foreign": 3481,
+        "recallOwn": 1,
+        "recallForeign": 0.7563918414248779,
+        "balanced": 0.878195920712439,
+        "sufficient": true
+      },
+      "validity": {
+        "verdict": "INTACT",
+        "drop": 0.04223122225842668
+      },
+      "foreignLabelsOnShieldedTicks": 0,
+      "shieldedJolts": 137
+    },
+    "iso": {
+      "reference": {
+        "own": 278,
+        "foreign": 4645,
+        "recallOwn": 0.9136690647482014,
+        "recallForeign": 0.75005382131324,
+        "balanced": 0.8318614430307207,
+        "sufficient": true
+      },
+      "validity": {
+        "verdict": "BROKEN",
+        "drop": 0.08633093525179858
+      },
+      "foreignLabelsOnShieldedTicks": 11,
+      "shieldedJolts": 126,
+      "referenceWithNewTriangle": {
+        "own": 278,
+        "foreign": 4645,
+        "recallOwn": 1,
+        "recallForeign": 0.8118406889128095,
+        "balanced": 0.9059203444564048,
+        "sufficient": true
+      }
+    },
+    "foreignLabelsOnShieldedTicksNone": 0
+  }
+}
