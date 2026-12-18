@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 950 464" role="img" aria-labelledby="title desc"><title id="title">How well did each generation predict the lamp?</title><desc id="desc">Revision and exact replay remained near 91 percent. Rebuilding fell to 81 percent by generation twelve. Random teaching fell to 58 percent.</desc><rect width="950" height="464" rx="15" fill="#f8f8f4"/><g font-family="system-ui,sans-serif" fill="#202e39"><text x="32" y="39" font-weight="700" font-size="23">Forecast accuracy after each replacement</text><text x="32" y="66" font-size="16">32 lines across 16 founding pairs  ·  Each point covers 61,440 forecasts</text>
+<path d="M76 395.5H654" stroke="#dae0dc"/><text x="65" y="400.5" text-anchor="end" font-size="15">50%</text>
+<path d="M76 336.0H654" stroke="#dae0dc"/><text x="65" y="341.0" text-anchor="end" font-size="15">60%</text>
+<path d="M76 276.5H654" stroke="#dae0dc"/><text x="65" y="281.5" text-anchor="end" font-size="15">70%</text>
+<path d="M76 217.0H654" stroke="#dae0dc"/><text x="65" y="222.0" text-anchor="end" font-size="15">80%</text>
+<path d="M76 157.5H654" stroke="#dae0dc"/><text x="65" y="162.5" text-anchor="end" font-size="15">90%</text>
+<path d="M76 98.0H654" stroke="#dae0dc"/><text x="65" y="103.0" text-anchor="end" font-size="15">100%</text>
+<text x="76" y="422" font-size="15" text-anchor="middle">0</text>
+<text x="124" y="422" font-size="15" text-anchor="middle">1</text>
+<text x="172" y="422" font-size="15" text-anchor="middle">2</text>
+<text x="220" y="422" font-size="15" text-anchor="middle">3</text>
+<text x="268" y="422" font-size="15" text-anchor="middle">4</text>
+<text x="316" y="422" font-size="15" text-anchor="middle">5</text>
+<text x="364" y="422" font-size="15" text-anchor="middle">6</text>
+<text x="412" y="422" font-size="15" text-anchor="middle">7</text>
+<text x="460" y="422" font-size="15" text-anchor="middle">8</text>
+<text x="508" y="422" font-size="15" text-anchor="middle">9</text>
+<text x="556" y="422" font-size="15" text-anchor="middle">10</text>
+<text x="604" y="422" font-size="15" text-anchor="middle">11</text>
+<text x="652" y="422" font-size="15" text-anchor="middle">12</text>
+<text x="364" y="449" text-anchor="middle" font-size="15">Generation · 0 denotes founders</text>
+<polyline points="76,113.15 124,151.01 172,151.01 220,151.01 268,151.01 316,151.01 364,151.01 412,151.01 460,151.01 508,151.01 556,151.01 604,151.01 652,151.01" fill="none" stroke="#59647b" stroke-width="6" /><path d="M652 151.01155598958331L679 172h10" stroke="#59647b" fill="none"/><text x="698" y="177" fill="#59647b" font-size="17" font-weight="600">Replay</text><text x="924" y="177" text-anchor="end" fill="#59647b" font-size="17" font-weight="600">91.09%</text>
+<polyline points="76,113.15 124,151.01 172,150.18 220,149.71 268,150.93 316,151.53 364,150.82 412,150.33 460,150.64 508,149.52 556,150.45 604,150.53 652,150.02" fill="none" stroke="#00765d" stroke-width="3" stroke-dasharray="6 6"/><path d="M652 150.02376302083331L679 136h10" stroke="#00765d" fill="none"/><text x="698" y="141" fill="#00765d" font-size="17" font-weight="600">Revise</text><text x="924" y="141" text-anchor="end" fill="#00765d" font-size="17" font-weight="600">91.26%</text>
+<polyline points="76,113.15 124,151.01 172,167.56 220,178.22 268,186.35 316,188.64 364,196.24 412,200.31 460,201.86 508,204.72 556,208.93 604,210.45 652,210.99" fill="none" stroke="#8555a5" stroke-width="3" /><path d="M652 210.986083984375L679 206h10" stroke="#8555a5" fill="none"/><text x="698" y="211" fill="#8555a5" font-size="17" font-weight="600">Rebuild</text><text x="924" y="211" text-anchor="end" fill="#8555a5" font-size="17" font-weight="600">81.01%</text>
+<polyline points="76,113.15 124,176.12 172,195.66 220,208.58 268,214.65 316,215.46 364,218.41 412,224.64 460,228.25 508,230.65 556,232.10 604,233.19 652,234.37" fill="none" stroke="#316ba3" stroke-width="3" /><path d="M652 234.37353515625L679 244h10" stroke="#316ba3" fill="none"/><text x="698" y="249" fill="#316ba3" font-size="17" font-weight="600">Best of 96</text><text x="924" y="249" text-anchor="end" fill="#316ba3" font-size="17" font-weight="600">77.08%</text>
+<polyline points="76,113.15 124,254.05 172,288.33 220,304.56 268,311.65 316,318.96 364,322.56 412,330.42 460,333.91 508,340.88 556,343.21 604,345.53 652,345.53" fill="none" stroke="#a74e1a" stroke-width="3" /><path d="M652 345.529296875L679 346h10" stroke="#a74e1a" fill="none"/><text x="698" y="351" fill="#a74e1a" font-size="17" font-weight="600">Random</text><text x="924" y="351" text-anchor="end" fill="#a74e1a" font-size="17" font-weight="600">58.40%</text>
+<polyline points="76,113.15 124,395.50 172,395.50 220,395.50 268,395.50 316,395.50 364,395.50 412,395.50 460,395.50 508,395.50 556,395.50 604,395.50 652,395.50" fill="none" stroke="#565c60" stroke-width="3" /><path d="M652 395.5L679 396h10" stroke="#565c60" fill="none"/><text x="698" y="401" fill="#565c60" font-size="17" font-weight="600">Silent</text><text x="924" y="401" text-anchor="end" fill="#565c60" font-size="17" font-weight="600">50.00%</text>
+</g></svg>
